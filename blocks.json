@@ -3717,6 +3717,7 @@
         "Noto Sans Mono CJK KR",
         "Noto Sans Mono CJK SC",
         "Noto Sans Mono CJK TC",
+        "Noto Sans Oriya",
         "Noto Sans SC",
         "Noto Sans Sinhala",
         "Noto Sans Sinhala Condensed",
@@ -182414,7 +182415,6 @@
         "Noto Sans Mono CJK KR",
         "Noto Sans Mono CJK SC",
         "Noto Sans Mono CJK TC",
-        "Noto Sans Oriya",
         "Noto Sans SC",
         "Noto Sans Sora Sompeng",
         "Noto Sans Sora Sompeng Semi",
@@ -192201,6 +192201,7 @@
         "iosevie"
       ],
       "20c1": [
+        "Noto Naskh Arabic",
         "Plangothic P2",
         "Unifont",
         "Unifont-JP",
@@ -231858,6 +231859,7 @@
         "Unifont-T"
       ],
       "2705": [
+        "Adwaita Mono",
         "Noto Color Emoji",
         "Noto Emoji",
         "Unifont",
@@ -232788,6 +232790,7 @@
         "Unifont-T"
       ],
       "274e": [
+        "Adwaita Mono",
         "Noto Color Emoji",
         "Noto Emoji",
         "Unifont",
@@ -238398,6 +238401,7 @@
         "Unifont-T"
       ],
       "2933": [
+        "Adwaita Mono",
         "IBM Plex Math",
         "Noto Sans Math",
         "STIX",
@@ -241372,6 +241376,7 @@
         "iosevie"
       ],
       "2a5c": [
+        "Adwaita Mono",
         "IBM Plex Math",
         "Noto Sans Math",
         "STIX",
@@ -241381,6 +241386,7 @@
         "iosevie"
       ],
       "2a5d": [
+        "Adwaita Mono",
         "IBM Plex Math",
         "Noto Sans Math",
         "STIX",
@@ -243838,6 +243844,7 @@
         "iosevie"
       ],
       "2b3f": [
+        "Adwaita Mono",
         "IBM Plex Math",
         "Noto Sans Math",
         "STIX",
@@ -251539,6 +251546,7 @@
         "iosevie"
       ],
       "2e26": [
+        "Adwaita Mono",
         "Brill",
         "Noto Sans",
         "Noto Sans Mono",
@@ -251549,6 +251557,7 @@
         "iosevie"
       ],
       "2e27": [
+        "Adwaita Mono",
         "Brill",
         "Noto Sans",
         "Noto Sans Mono",
@@ -998830,6 +998839,7 @@
         "Unifont-T"
       ],
       "a72a": [
+        "Adwaita Mono",
         "Andika",
         "Charis",
         "DejaVu Sans",
@@ -998844,6 +998854,7 @@
         "iosevie"
       ],
       "a72b": [
+        "Adwaita Mono",
         "Andika",
         "Charis",
         "DejaVu Sans",
@@ -998858,6 +998869,7 @@
         "iosevie"
       ],
       "a72c": [
+        "Adwaita Mono",
         "Andika",
         "Charis",
         "Doulos SIL",
@@ -998871,6 +998883,7 @@
         "iosevie"
       ],
       "a72d": [
+        "Adwaita Mono",
         "Andika",
         "Charis",
         "Doulos SIL",
@@ -998884,6 +998897,7 @@
         "iosevie"
       ],
       "a72e": [
+        "Adwaita Mono",
         "Andika",
         "Charis",
         "Doulos SIL",
@@ -998897,6 +998911,7 @@
         "iosevie"
       ],
       "a72f": [
+        "Adwaita Mono",
         "Andika",
         "Charis",
         "Doulos SIL",
@@ -999657,6 +999672,7 @@
         "iosevie"
       ],
       "a762": [
+        "Adwaita Mono",
         "Andika",
         "Brill",
         "Charis",
@@ -999671,6 +999687,7 @@
         "iosevie"
       ],
       "a763": [
+        "Adwaita Mono",
         "Andika",
         "Brill",
         "Charis",
@@ -1008945,6 +1008962,7 @@
         "iosevie"
       ],
       "ab43": [
+        "Adwaita Mono",
         "Noto Sans",
         "Noto Sans Mono",
         "Noto Serif",
@@ -1008954,6 +1008972,7 @@
         "iosevie"
       ],
       "ab44": [
+        "Adwaita Mono",
         "Noto Sans",
         "Noto Sans Mono",
         "Noto Serif",
@@ -1008983,6 +1009002,7 @@
         "iosevie"
       ],
       "ab47": [
+        "Adwaita Mono",
         "Noto Sans",
         "Noto Sans Mono",
         "Noto Serif",
@@ -1009000,6 +1009020,7 @@
         "Unifont-T"
       ],
       "ab49": [
+        "Adwaita Mono",
         "Noto Sans",
         "Noto Sans Mono",
         "Noto Serif",

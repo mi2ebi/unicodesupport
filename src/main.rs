@@ -699,7 +699,7 @@ fn generate_elisp(
     script_fonts: &ScriptFonts,
 ) -> String {
     let mut out = String::new();
-    out += ";;; unicode font fallbacks\n\n";
+    out += ";;; unicode font fallbacks -*- lexical-binding: t -*-\n\n";
     for block in blocks {
         let _ = writeln!(out, ";; {}", block.name);
         for assignment in build_assignments(block, font_map, scripts, extensions, script_fonts) {

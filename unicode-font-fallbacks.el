@@ -1,4 +1,4 @@
-;;; unicode font fallbacks
+;;; unicode font fallbacks -*- lexical-binding: t -*-
 
 ;; Basic Latin
 
