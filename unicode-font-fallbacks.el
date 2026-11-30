@@ -399,7 +399,8 @@
 (set-fontset-font t #x20b6 "Noto Sans Mono")
 (set-fontset-font t #x20b7 "Hack")
 (set-fontset-font t #x20bb "Noto Sans Mono")
-(set-fontset-font t '(#x20c1 . #x20c4) "Plangothic P2")
+(set-fontset-font t '(#x20c1 . #x20c2) "Plangothic P2")
+(set-fontset-font t #x20c4 "Plangothic P2")
 
 ;; Combining Diacritical Marks for Symbols
 (set-fontset-font t '(#x20d4 . #x20d5) "FreeSans")
