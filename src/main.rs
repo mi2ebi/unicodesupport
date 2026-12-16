@@ -42,6 +42,28 @@ struct ScriptExtension {
     scripts: Vec<String>,
 }
 
+#[derive(Debug)]
+struct UnicodeStatus {
+    assigned: Vec<bool>,          // not Cn
+    coverage_eligible: Vec<bool>, // not Cn or Co or Cs
+}
+impl UnicodeStatus {
+    fn new() -> Self {
+        const CODEPOINT_COUNT: usize = 0x11_0000;
+        Self {
+            assigned: vec![false; CODEPOINT_COUNT],
+            coverage_eligible: vec![false; CODEPOINT_COUNT],
+        }
+    }
+
+    fn set_range(&mut self, start: u32, end: u32, category: &str) {
+        let start = start as usize;
+        let end = end as usize;
+        self.assigned[start ..= end].fill(category != "Cn");
+        self.coverage_eligible[start ..= end].fill(!matches!(category, "Cn" | "Co" | "Cs"));
+    }
+}
+
 fn try_fetch(url: &str) -> Option<String> {
     static CLIENT: LazyLock<Client> =
         LazyLock::new(|| Client::builder().timeout(Duration::from_mins(1)).build().unwrap());
@@ -152,6 +174,37 @@ fn fetch_script_extensions() -> Vec<ScriptExtension> {
         .collect()
 }
 
+fn fetch_unicode_status() -> UnicodeStatus {
+    let response = fetch_latest_ucd("UnicodeData");
+    let mut status = UnicodeStatus::new();
+    // (start, range name, general category)
+    let mut range_start: Option<(u32, String, String)> = None;
+    for line in response.lines().filter(|line| !line.trim().is_empty()) {
+        let fields = line.split(';').collect::<Vec<_>>();
+        let cp = u32::from_str_radix(fields[0], 16).unwrap();
+        let name = fields[1];
+        let category = fields[2];
+        if let Some(name) = name.strip_suffix(", First>") {
+            assert!(
+                range_start.replace((cp, name.to_owned(), category.to_owned())).is_none(),
+                "nested unicodedata ranges"
+            );
+        } else if let Some(name) = name.strip_suffix(", Last>") {
+            let (start, first_name, first_category) =
+                range_start.take().expect("unicodedata Last without First");
+            assert_eq!(first_name, name, "mismatched unicodedata range");
+            assert_eq!(first_category, category, "mismatched unicodedata categories");
+            assert!(start <= cp, "invalid unicodedata range");
+            status.set_range(start, cp, category);
+        } else {
+            assert!(range_start.is_none(), "ordinary unicodedata entry inside a First/Last range");
+            status.set_range(cp, cp, category);
+        }
+    }
+    assert!(range_start.is_none(), "unclosed unicodedata range");
+    status
+}
+
 fn build_codepoint_map() -> (HashMap<u32, Vec<String>>, HashSet<String>, HashSet<String>) {
     println!("building font map from fc-list...");
     let output = Command::new("fc-list")
@@ -201,9 +254,40 @@ fn build_codepoint_map() -> (HashMap<u32, Vec<String>>, HashSet<String>, HashSet
     (map, italic_families, families)
 }
 
-fn process_block(block: &Block, font_map: &HashMap<u32, Vec<String>>) -> Value {
+fn codepoint_ranges_json(cps: Vec<u32>) -> Vec<Value> {
+    if cps.is_empty() {
+        return vec![];
+    }
+    to_ranges(cps)
+        .into_iter()
+        .map(|(start, end)| {
+            if start == end {
+                json!(format!("{start:04x}"))
+            } else {
+                json!([format!("{start:04x}"), format!("{end:04x}")])
+            }
+        })
+        .collect()
+}
+
+fn process_block(
+    block: &Block,
+    font_map: &HashMap<u32, Vec<String>>,
+    status: &UnicodeStatus,
+) -> Value {
     let start_hex = format!("{:04x}", block.start);
     let end_hex = format!("{:04x}", block.end);
+    let mut coverage_total = 0;
+    let mut unassigned = Vec::new();
+    for cp in block.start ..= block.end {
+        let index = cp as usize;
+        if !status.assigned[index] {
+            unassigned.push(cp);
+        }
+        if status.coverage_eligible[index] {
+            coverage_total += 1;
+        }
+    }
     let chars = (block.start ..= block.end)
         .filter_map(|codepoint| {
             let families = font_map.get(&codepoint)?;
@@ -213,8 +297,9 @@ fn process_block(block: &Block, font_map: &HashMap<u32, Vec<String>>) -> Value {
     json!({
         "name": block.name,
         "start": start_hex,
-        "startdec": block.start,
         "end": end_hex,
+        "coverage_total": coverage_total,
+        "unassigned": codepoint_ranges_json(unassigned),
         "chars": chars
     })
 }
@@ -275,22 +360,27 @@ fn font_ranges_to_json(
     json!(fonts)
 }
 
-fn build_script_totals(scripts: &[Script]) -> HashMap<String, usize> {
+fn build_script_totals(scripts: &[Script], status: &UnicodeStatus) -> HashMap<String, usize> {
     let mut totals = HashMap::new();
     for script in scripts {
-        let count =
-            (script.start ..= script.end).filter(|cp| char::from_u32(*cp).is_some()).count();
+        let count = (script.start ..= script.end)
+            .filter(|cp| status.coverage_eligible[*cp as usize])
+            .count();
         *totals.entry(script.name.clone()).or_default() += count;
     }
     totals
 }
 
-fn build_font_script_coverage(scripts: &[Script], cp_map: &HashMap<u32, Vec<String>>) -> Value {
-    let script_totals = build_script_totals(scripts);
+fn build_font_script_coverage(
+    scripts: &[Script],
+    cp_map: &HashMap<u32, Vec<String>>,
+    status: &UnicodeStatus,
+) -> Value {
+    let script_totals = build_script_totals(scripts, status);
     let mut per_font: HashMap<String, HashMap<String, usize>> = HashMap::new();
     for script in scripts {
         for cp in script.start ..= script.end {
-            if char::from_u32(cp).is_none() {
+            if !status.coverage_eligible[cp as usize] {
                 continue;
             }
             let Some(fonts) = cp_map.get(&cp) else {
@@ -403,11 +493,9 @@ const CJK_FONTS: &[&str] = &[
     "Noto Sans CJK JP",
     "Noto Sans CJK HK",
     "Noto Sans CJK KR",
+    "GenZui Sans",
     "Plangothic P1",
     "Plangothic P2",
-    "Jigmo",
-    "Jigmo2",
-    "Jigmo3",
 ];
 
 /// Script alias -> (rank in priority order, fonts in priority order).
@@ -425,6 +513,7 @@ fn normalize(name: &str) -> String {
 fn derive_script_fonts(
     families: &HashSet<String>,
     scripts: &[Script],
+    status: &UnicodeStatus,
 ) -> Vec<(String, Vec<String>)> {
     let by_script = |prefix: &str| -> HashMap<String, &str> {
         families
@@ -438,7 +527,7 @@ fn derive_script_fonts(
         .iter()
         .map(|script| (script.name.as_str(), script.alias.as_str()))
         .collect::<HashMap<_, _>>();
-    let mut sizes = build_script_totals(scripts).into_iter().collect::<Vec<_>>();
+    let mut sizes = build_script_totals(scripts, status).into_iter().collect::<Vec<_>>();
     sizes.sort_by(|(a, a_size), (b, b_size)| b_size.cmp(a_size).then_with(|| a.cmp(b)));
     sizes
         .into_iter()
@@ -456,14 +545,18 @@ fn derive_script_fonts(
 
 /// `SCRIPT_FONTS` first, then everything derived (behind the hand-picked fonts
 /// of the same script).
-fn build_script_fonts(families: &HashSet<String>, scripts: &[Script]) -> ScriptFonts {
+fn build_script_fonts(
+    families: &HashSet<String>,
+    scripts: &[Script],
+    status: &UnicodeStatus,
+) -> ScriptFonts {
     let mut ordered = SCRIPT_FONTS
         .iter()
         .map(|(alias, fonts)| {
             ((*alias).to_owned(), fonts.iter().map(|&font| font.to_owned()).collect::<Vec<_>>())
         })
         .collect::<Vec<_>>();
-    let derived = derive_script_fonts(families, scripts);
+    let derived = derive_script_fonts(families, scripts, status);
     println!("derived fonts for {} scripts", derived.len());
     for (alias, fonts) in derived {
         if let Some((_, existing)) = ordered.iter_mut().find(|(name, _)| *name == alias) {
@@ -725,25 +818,22 @@ fn main() {
     let (cp_map, italic_families, families) = build_codepoint_map();
     println!("codepoint map built");
     validate_config(&families);
-    let blocks = fetch_blocks();
+    let mut blocks = fetch_blocks();
+    blocks.sort_by_key(|block| block.start);
     let scripts = fetch_scripts();
     let extensions = fetch_script_extensions();
+    let unicode_status = fetch_unicode_status();
     println!("got all unicode files");
-    let script_fonts = build_script_fonts(&families, &scripts);
+    let script_fonts = build_script_fonts(&families, &scripts, &unicode_status);
     println!(
         "there are {} blocks and {} scripts",
         blocks.len(),
         scripts.iter().map(|s| &s.name).collect::<HashSet<_>>().len()
     );
-    let mut data = blocks.par_iter().map(|c| process_block(c, &cp_map)).collect::<Vec<_>>();
-    data.sort_by(|a, b| {
-        let a_start = a["startdec"].as_u64().unwrap();
-        let b_start = b["startdec"].as_u64().unwrap();
-        a_start.cmp(&b_start)
-    });
-    for b in &mut data {
-        b.as_object_mut().unwrap().remove("startdec");
-    }
+    let data = blocks
+        .par_iter()
+        .map(|block| process_block(block, &cp_map, &unicode_status))
+        .collect::<Vec<_>>();
     let bjson = serde_json::to_string_pretty(&data).unwrap() + "\n";
     fs::write("blocks.json", &bjson).unwrap();
     let bjson_min = serde_json::to_string(&data).unwrap() + "\n";
@@ -760,8 +850,12 @@ fn main() {
         .unwrap()
         + "\n";
     fs::write("fonts.json", &fjson).unwrap();
-    let sjson = serde_json::to_string_pretty(&build_font_script_coverage(&scripts, &cp_map))
-        .unwrap()
+    let sjson = serde_json::to_string_pretty(&build_font_script_coverage(
+        &scripts,
+        &cp_map,
+        &unicode_status,
+    ))
+    .unwrap()
         + "\n";
     fs::write("font-scripts.json", &sjson).unwrap();
     let elisp = generate_elisp(&blocks, &cp_map, &scripts, &extensions, &script_fonts);

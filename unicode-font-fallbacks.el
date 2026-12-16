@@ -708,7 +708,7 @@
 
 ;; Ideographic Description Characters
 (set-fontset-font t '(#x2ff0 . #x2ffb) "Noto Sans Mono CJK SC")
-(set-fontset-font t '(#x2ffc . #x2fff) "Plangothic P1")
+(set-fontset-font t '(#x2ffc . #x2fff) "GenZui Sans")
 
 ;; CJK Symbols and Punctuation
 (set-fontset-font t #x3000 "IBM Plex Mono")
@@ -745,7 +745,7 @@
 ;; CJK Strokes
 (set-fontset-font t '(#x31c0 . #x31e3) "Noto Sans Mono CJK SC")
 (set-fontset-font t '(#x31e4 . #x31e5) "Plangothic P1")
-(set-fontset-font t #x31ef "Plangothic P1")
+(set-fontset-font t #x31ef "GenZui Sans")
 
 ;; Katakana Phonetic Extensions
 (set-fontset-font t '(#x31f0 . #x31ff) "Noto Sans Mono CJK SC")
@@ -763,7 +763,7 @@
 
 ;; CJK Compatibility
 (set-fontset-font t '(#x3300 . #x332b) "Noto Sans Mono CJK SC")
-(set-fontset-font t #x332c "Plangothic P2")
+(set-fontset-font t #x332c "GenZui Sans")
 (set-fontset-font t '(#x332d . #x3370) "Noto Sans Mono CJK SC")
 (set-fontset-font t '(#x3371 . #x337a) "Noto Sans Mono CJK HK")
 (set-fontset-font t '(#x337b . #x337f) "Noto Sans Mono CJK SC")
@@ -1248,6 +1248,12 @@
 (set-fontset-font t '(#x11370 . #x11374) "Noto Sans Grantha")
 
 ;; Tulu-Tigalari
+(set-fontset-font t '(#x11380 . #x113b5) "Mallige_unicode")
+(set-fontset-font t '(#x113b7 . #x113ca) "Mallige_unicode")
+(set-fontset-font t '(#x113cc . #x113d1) "Mallige_unicode")
+(set-fontset-font t '(#x113d4 . #x113d5) "Mallige_unicode")
+(set-fontset-font t '(#x113d7 . #x113d8) "Mallige_unicode")
+(set-fontset-font t '(#x113e1 . #x113e2) "Mallige_unicode")
 
 ;; Newa
 (set-fontset-font t '(#x11400 . #x1145b) "Noto Sans Newa")
@@ -1525,44 +1531,79 @@
 
 ;; Jurchen
 (set-fontset-font t #x18e00 "Plangothic P2")
+(set-fontset-font t '(#x18e01 . #x18e0b) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18e0c "Plangothic P2")
+(set-fontset-font t '(#x18e0d . #x18e4e) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18e4f "Plangothic P1")
+(set-fontset-font t '(#x18e50 . #x18e52) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18e53 "Plangothic P1")
+(set-fontset-font t '(#x18e54 . #x18e6b) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18e6c "Plangothic P1")
+(set-fontset-font t '(#x18e6d . #x18e77) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18e78 "Plangothic P2")
+(set-fontset-font t '(#x18e79 . #x18e91) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18e92 "Plangothic P1")
+(set-fontset-font t '(#x18e93 . #x18ec8) "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x18ec9 . #x18eca) "Plangothic P2")
+(set-fontset-font t '(#x18ecb . #x18ed9) "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x18eda . #x18edc) "Plangothic P2")
+(set-fontset-font t '(#x18edd . #x18ede) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18edf "Plangothic P1")
+(set-fontset-font t '(#x18ee0 . #x18ee5) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18ee6 "Plangothic P2")
+(set-fontset-font t '(#x18ee7 . #x18eea) "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x18eeb . #x18eec) "Plangothic P2")
+(set-fontset-font t '(#x18eed . #x18eff) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f00 "Plangothic P2")
+(set-fontset-font t '(#x18f01 . #x18f08) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f09 "Plangothic P2")
+(set-fontset-font t #x18f0a "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f0b "Plangothic P2")
+(set-fontset-font t '(#x18f0c . #x18f11) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f12 "Plangothic P2")
+(set-fontset-font t '(#x18f13 . #x18f14) "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x18f15 . #x18f17) "Plangothic P2")
+(set-fontset-font t '(#x18f18 . #x18f50) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f51 "Plangothic P2")
+(set-fontset-font t '(#x18f52 . #x18f69) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f6a "Plangothic P1")
+(set-fontset-font t '(#x18f6b . #x18f7b) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f7c "Plangothic P1")
+(set-fontset-font t '(#x18f7d . #x18f83) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f84 "Plangothic P1")
+(set-fontset-font t '(#x18f85 . #x18f9b) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18f9c "Plangothic P2")
+(set-fontset-font t '(#x18f9d . #x18fa4) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18fa5 "Plangothic P2")
+(set-fontset-font t '(#x18fa6 . #x18fb7) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x18fb8 "Plangothic P1")
+(set-fontset-font t '(#x18fb9 . #x19040) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x19041 "Plangothic P1")
 (set-fontset-font t #x19042 "Plangothic P2")
+(set-fontset-font t '(#x19043 . #x1904a) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x1904b "Plangothic P2")
+(set-fontset-font t '(#x1904c . #x1906d) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x1906e "Plangothic P2")
+(set-fontset-font t #x1906f "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x19070 . #x19073) "Plangothic P2")
+(set-fontset-font t '(#x19074 . #x19080) "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x19081 . #x19082) "Plangothic P1")
+(set-fontset-font t '(#x19083 . #x190b2) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x190b3 "Plangothic P1")
+(set-fontset-font t '(#x190b4 . #x190fe) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x190ff "Plangothic P2")
+(set-fontset-font t '(#x19100 . #x19103) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x19104 "Plangothic P2")
+(set-fontset-font t '(#x19105 . #x19148) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x19149 "Plangothic P2")
+(set-fontset-font t '(#x1914a . #x19191) "Alari Xuwasun Jurchen")
 
 ;; Jurchen Radicals
 (set-fontset-font t #x191a0 "Plangothic P1")
+(set-fontset-font t '(#x191a1 . #x191a2) "Alari Xuwasun Jurchen")
 (set-fontset-font t '(#x191a3 . #x191a5) "Plangothic P1")
 (set-fontset-font t #x191a6 "Plangothic P2")
+(set-fontset-font t #x191a7 "Alari Xuwasun Jurchen")
 (set-fontset-font t #x191a8 "Plangothic P2")
 (set-fontset-font t '(#x191a9 . #x191ab) "Plangothic P1")
 (set-fontset-font t '(#x191ac . #x191ae) "Plangothic P2")
@@ -1575,34 +1616,36 @@
 (set-fontset-font t '(#x191ba . #x191bb) "Plangothic P1")
 (set-fontset-font t #x191bc "Plangothic P2")
 (set-fontset-font t '(#x191bd . #x191c0) "Plangothic P1")
+(set-fontset-font t '(#x191c1 . #x191c3) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x191c4 "Plangothic P2")
 (set-fontset-font t '(#x191c5 . #x191c6) "Plangothic P1")
 (set-fontset-font t '(#x191c7 . #x191c8) "Plangothic P2")
 (set-fontset-font t #x191c9 "Plangothic P1")
 (set-fontset-font t #x191ca "Plangothic P2")
+(set-fontset-font t #x191cb "Alari Xuwasun Jurchen")
 (set-fontset-font t #x191cc "Plangothic P1")
 (set-fontset-font t #x191cd "Plangothic P2")
+(set-fontset-font t '(#x191ce . #x191cf) "Alari Xuwasun Jurchen")
 (set-fontset-font t #x191d0 "Plangothic P1")
 (set-fontset-font t #x191d1 "Plangothic P2")
 (set-fontset-font t #x191d2 "Plangothic P1")
 
 ;; Kana Extended-B
-(set-fontset-font t '(#x1aff0 . #x1aff3) "Plangothic P2")
-(set-fontset-font t '(#x1aff5 . #x1affb) "Plangothic P2")
-(set-fontset-font t '(#x1affd . #x1affe) "Plangothic P2")
+(set-fontset-font t '(#x1aff0 . #x1aff3) "GenZui Sans")
+(set-fontset-font t '(#x1aff5 . #x1affb) "GenZui Sans")
+(set-fontset-font t '(#x1affd . #x1affe) "GenZui Sans")
 
 ;; Kana Supplement
-(set-fontset-font t '(#x1b000 . #x1b0ff) "Plangothic P2")
+(set-fontset-font t '(#x1b000 . #x1b0ff) "GenZui Sans")
 
 ;; Kana Extended-A
-(set-fontset-font t '(#x1b100 . #x1b122) "Plangothic P2")
-(set-fontset-font t '(#x1b125 . #x1b126) "Plangothic P2")
+(set-fontset-font t '(#x1b100 . #x1b128) "GenZui Sans")
 
 ;; Small Kana Extension
-(set-fontset-font t #x1b132 "Plangothic P2")
-(set-fontset-font t '(#x1b150 . #x1b152) "Plangothic P2")
-(set-fontset-font t #x1b155 "Plangothic P2")
-(set-fontset-font t '(#x1b164 . #x1b167) "Plangothic P2")
+(set-fontset-font t #x1b132 "GenZui Sans")
+(set-fontset-font t '(#x1b150 . #x1b152) "GenZui Sans")
+(set-fontset-font t #x1b155 "GenZui Sans")
+(set-fontset-font t '(#x1b164 . #x1b168) "GenZui Sans")
 
 ;; Nushu
 (set-fontset-font t '(#x1b170 . #x1b2fb) "Plangothic P2")
@@ -5176,7 +5219,9 @@
 (set-fontset-font t '(#x2a6b3 . #x2a6df) "Plangothic P1")
 
 ;; CJK Unified Ideographs Extension C
-(set-fontset-font t '(#x2a700 . #x2a7dc) "Plangothic P1")
+(set-fontset-font t '(#x2a700 . #x2a707) "Plangothic P1")
+(set-fontset-font t #x2a708 "GenZui Sans")
+(set-fontset-font t '(#x2a709 . #x2a7dc) "Plangothic P1")
 (set-fontset-font t #x2a7dd "Noto Sans Mono CJK SC")
 (set-fontset-font t '(#x2a7de . #x2a8fa) "Plangothic P1")
 (set-fontset-font t #x2a8fb "Noto Sans Mono CJK SC")
@@ -5527,7 +5572,11 @@
 (set-fontset-font t '(#x2ce94 . #x2cead) "Plangothic P1")
 
 ;; CJK Unified Ideographs Extension F
-(set-fontset-font t '(#x2ceb0 . #x2d543) "Plangothic P1")
+(set-fontset-font t '(#x2ceb0 . #x2cefe) "Plangothic P1")
+(set-fontset-font t '(#x2ceff . #x2cf00) "GenZui Sans")
+(set-fontset-font t #x2cf01 "Plangothic P1")
+(set-fontset-font t #x2cf02 "GenZui Sans")
+(set-fontset-font t '(#x2cf03 . #x2d543) "Plangothic P1")
 (set-fontset-font t #x2d544 "Noto Sans Mono CJK SC")
 (set-fontset-font t '(#x2d545 . #x2e013) "Plangothic P1")
 (set-fontset-font t #x2e014 "Noto Sans Mono CJK SC")
@@ -5665,6 +5714,7 @@
 (set-fontset-font t '(#x3295d . #x33479) "Plangothic P2")
 
 ;; Seal
+(set-fontset-font t '(#x3d000 . #x3fc3f) "Sealie")
 
 ;; Tags
 (set-fontset-font t #xe0001 "Plangothic P2")
