@@ -1251,6 +1251,7 @@
 (set-fontset-font t '(#x11380 . #x113b5) "Mallige_unicode")
 (set-fontset-font t '(#x113b7 . #x113ca) "Mallige_unicode")
 (set-fontset-font t '(#x113cc . #x113d1) "Mallige_unicode")
+(set-fontset-font t '(#x113d2 . #x113d3) "TuluBaravu")
 (set-fontset-font t '(#x113d4 . #x113d5) "Mallige_unicode")
 (set-fontset-font t '(#x113d7 . #x113d8) "Mallige_unicode")
 (set-fontset-font t '(#x113e1 . #x113e2) "Mallige_unicode")
@@ -1732,6 +1733,7 @@
 
 ;; Miscellaneous Symbols and Arrows Extended
 (set-fontset-font t '(#x1db00 . #x1db1b) "Plangothic P2")
+(set-fontset-font t #x1db1c "UFSTangutFixup")
 
 ;; Latin Extended-G
 (set-fontset-font t #x1df00 "Plangothic P2")

@@ -300,7 +300,12 @@ fn process_block(
         "end": end_hex,
         "coverage_total": coverage_total,
         "unassigned": codepoint_ranges_json(unassigned),
-        "chars": chars
+        "chars": chars,
+        "characters": codepoint_ranges_json(
+            (block.start ..= block.end)
+                .filter(|cp| status.coverage_eligible[*cp as usize])
+                .collect(),
+        ),
     })
 }
 
@@ -369,6 +374,38 @@ fn build_script_totals(scripts: &[Script], status: &UnicodeStatus) -> HashMap<St
         *totals.entry(script.name.clone()).or_default() += count;
     }
     totals
+}
+
+fn build_script_data(scripts: &[Script], status: &UnicodeStatus) -> Value {
+    let mut data: HashMap<String, (String, Vec<Value>, Vec<u32>)> = HashMap::new();
+    for script in scripts {
+        let entry = data
+            .entry(script.name.clone())
+            .or_insert_with(|| (script.alias.clone(), Vec::new(), Vec::new()));
+        let range = if script.start == script.end {
+            json!(format!("{:04x}", script.start))
+        } else {
+            json!([format!("{:04x}", script.start), format!("{:04x}", script.end)])
+        };
+        entry.1.push(range);
+        entry.2.extend(
+            (script.start ..= script.end).filter(|cp| status.coverage_eligible[*cp as usize]),
+        );
+    }
+    let mut data = data.into_iter().collect::<Vec<_>>();
+    data.sort_by(|(a, _), (b, _)| a.cmp(b));
+    json!(
+        data.into_iter()
+            .map(|(name, (alias, ranges, characters))| {
+                json!({
+                    "name": name,
+                    "alias": alias,
+                    "ranges": ranges,
+                    "characters": codepoint_ranges_json(characters)
+                })
+            })
+            .collect::<Vec<_>>()
+    )
 }
 
 fn build_font_script_coverage(
@@ -858,6 +895,9 @@ fn main() {
     .unwrap()
         + "\n";
     fs::write("font-scripts.json", &sjson).unwrap();
+    let script_data =
+        serde_json::to_string_pretty(&build_script_data(&scripts, &unicode_status)).unwrap() + "\n";
+    fs::write("scripts.json", &script_data).unwrap();
     let elisp = generate_elisp(&blocks, &cp_map, &scripts, &extensions, &script_fonts);
     println!("elisp generated");
     fs::write("unicode-font-fallbacks.el", &elisp).unwrap();

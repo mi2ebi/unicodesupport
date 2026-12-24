@@ -4232,6 +4232,24 @@
     }
   },
   {
+    "font": "TuluBaravu",
+    "scripts": {
+      "Common": 1.347563605002156,
+      "Inherited": 0.28776978417266186,
+      "Latin": 15.063520871143377,
+      "Tulu_Tigalari": 100.0
+    }
+  },
+  {
+    "font": "UFSTangutFixup",
+    "scripts": {
+      "Common": 0.5390254420008624,
+      "Inherited": 0.28776978417266186,
+      "Jurchen": 100.0,
+      "Tangut": 2.138507293584478
+    }
+  },
+  {
     "font": "Unifont",
     "scripts": {
       "Arabic": 83.88429752066115,
