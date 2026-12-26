@@ -240,7 +240,7 @@
          const option = document.createElement('option');
          option.value = entry.name;
          if (mode === 'block') {
-           option.textContent = `${entry.name} (${formatCodepoint(parseInt(entry.start, 16))}–${formatCodepoint(parseInt(entry.end, 16))})`;
+           option.textContent = `(${formatCodepoint(parseInt(entry.start, 16), false)}–${formatCodepoint(parseInt(entry.end, 16), false)}) ${entry.name}`;
          } else {
            option.textContent = entry.alias ? `${entry.name} (${entry.alias})` : entry.name;
          }
@@ -268,8 +268,8 @@
        return `not supported by any listed font`;
      }
 
-     function formatCodepoint(cp) {
-       return `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`;
+     function formatCodepoint(cp, uplus = true) {
+       return `${uplus ? "U+" : ""}${cp.toString(16).toUpperCase().padStart(4, '0')}`;
      }
 
      function visibleCharacter(cp) {
