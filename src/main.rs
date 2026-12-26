@@ -365,6 +365,12 @@ fn font_ranges_to_json(
     json!(fonts)
 }
 
+fn font_names_txt(families: &HashSet<String>) -> String {
+    let mut names = families.iter().collect::<Vec<_>>();
+    names.sort_by_key(|name| name.to_lowercase());
+    names.iter().map(|name| name.as_str()).collect::<Vec<_>>().join("\n") + "\n"
+}
+
 fn build_script_totals(scripts: &[Script], status: &UnicodeStatus) -> HashMap<String, usize> {
     let mut totals = HashMap::new();
     for script in scripts {
@@ -887,6 +893,8 @@ fn main() {
         .unwrap()
         + "\n";
     fs::write("fonts.json", &fjson).unwrap();
+    let names = font_names_txt(&families);
+    fs::write("font-names.txt", &names).unwrap();
     let sjson = serde_json::to_string_pretty(&build_font_script_coverage(
         &scripts,
         &cp_map,
