@@ -1,15 +1,5 @@
 [
   {
-    "font": "Abyssinica SIL",
-    "scripts": {
-      "Common": 1.9297110823630874,
-      "Ethiopic": 100.0,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.172661870503598,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
     "font": "Adwaita Mono",
     "scripts": {
       "Armenian": 91.91919191919192,
@@ -35,31 +25,12 @@
     }
   },
   {
-    "font": "Akatab",
-    "scripts": {
-      "Common": 1.6386373436826216,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.892086330935252,
-      "Latin": 10.405323653962492,
-      "Tifinagh": 100.0
-    }
-  },
-  {
     "font": "Alari Xuwasun Jurchen",
     "scripts": {
-      "Common": 0.0215610176800345,
+      "Common": 0.14014661492022423,
+      "Han": 0.0009675671491601518,
       "Inherited": 0.7194244604316548,
       "Jurchen": 100.0
-    }
-  },
-  {
-    "font": "Alkalami",
-    "scripts": {
-      "Arabic": 8.81542699724518,
-      "Common": 1.8003449762828805,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.460431654676259,
-      "Latin": 7.683000604960677
     }
   },
   {
@@ -72,15 +43,6 @@
     }
   },
   {
-    "font": "Amiri Typewriter",
-    "scripts": {
-      "Arabic": 5.647382920110193,
-      "Common": 1.034928848641656,
-      "Inherited": 2.877697841726619,
-      "Latin": 7.259528130671507
-    }
-  },
-  {
     "font": "Andika",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
@@ -90,16 +52,6 @@
       "Greek": 7.6923076923076925,
       "Inherited": 24.89208633093525,
       "Latin": 82.335148215366
-    }
-  },
-  {
-    "font": "Annapurna SIL",
-    "scripts": {
-      "Common": 1.7895644674428632,
-      "Devanagari": 93.33333333333333,
-      "Greek": 0.38461538461538464,
-      "Inherited": 5.467625899280575,
-      "Latin": 9.195402298850574
     }
   },
   {
@@ -116,44 +68,6 @@
     }
   },
   {
-    "font": "Awami Nastaliq",
-    "scripts": {
-      "Arabic": 15.84022038567493,
-      "Common": 1.7572229409228115,
-      "Greek": 0.19230769230769232,
-      "Inherited": 3.1654676258992804,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
-    "font": "Bitstream Charter",
-    "scripts": {
-      "Common": 1.1211729193617939,
-      "Greek": 0.19230769230769232,
-      "Latin": 7.80399274047187
-    }
-  },
-  {
-    "font": "BJCree",
-    "scripts": {
-      "Canadian_Aboriginal": 57.438016528925615,
-      "Common": 1.563173781802501,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.028776978417266,
-      "Latin": 8.166969147005444
-    }
-  },
-  {
-    "font": "Black Ops One",
-    "scripts": {
-      "Armenian": 1.0101010101010102,
-      "Common": 1.6170763260025873,
-      "Greek": 1.153846153846154,
-      "Inherited": 3.884892086330935,
-      "Latin": 30.671506352087114
-    }
-  },
-  {
     "font": "Brill",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
@@ -165,16 +79,6 @@
     }
   },
   {
-    "font": "Busra",
-    "scripts": {
-      "Common": 1.5739542906425183,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.748201438848921,
-      "Khmer": 100.0,
-      "Latin": 13.853599516031458
-    }
-  },
-  {
     "font": "C059",
     "scripts": {
       "Common": 3.3850797757654165,
@@ -182,15 +86,6 @@
       "Greek": 14.23076923076923,
       "Inherited": 0.14388489208633093,
       "Latin": 16.273442226255295
-    }
-  },
-  {
-    "font": "Cabin",
-    "scripts": {
-      "Common": 1.8434670116429495,
-      "Greek": 0.38461538461538464,
-      "Inherited": 3.4532374100719423,
-      "Latin": 28.433151845130066
     }
   },
   {
@@ -224,16 +119,6 @@
     }
   },
   {
-    "font": "Caveat",
-    "scripts": {
-      "Common": 1.6386373436826216,
-      "Cyrillic": 46.45669291338583,
-      "Greek": 0.19230769230769232,
-      "Inherited": 2.5899280575539567,
-      "Latin": 20.75015124016939
-    }
-  },
-  {
     "font": "Charis",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
@@ -256,14 +141,6 @@
     }
   },
   {
-    "font": "Courier 10 Pitch",
-    "scripts": {
-      "Common": 1.1211729193617939,
-      "Greek": 0.19230769230769232,
-      "Latin": 7.80399274047187
-    }
-  },
-  {
     "font": "Cousine",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
@@ -274,12 +151,6 @@
       "Hebrew": 97.79411764705883,
       "Inherited": 19.280575539568346,
       "Latin": 61.40350877192983
-    }
-  },
-  {
-    "font": "Cursor",
-    "scripts": {
-      "Common": 0.03234152652005175
     }
   },
   {
@@ -297,41 +168,6 @@
       "Inherited": 2.7338129496402876,
       "Latin": 7.683000604960677,
       "New_Tai_Lue": 100.0
-    }
-  },
-  {
-    "font": "DejaVu Sans",
-    "scripts": {
-      "Arabic": 32.438016528925615,
-      "Armenian": 91.91919191919192,
-      "Braille": 100.0,
-      "Canadian_Aboriginal": 55.64738292011019,
-      "Common": 26.045709357481673,
-      "Coptic": 10.218978102189782,
-      "Cyrillic": 64.37007874015748,
-      "Georgian": 69.36416184971098,
-      "Greek": 70.57692307692308,
-      "Hebrew": 73.52941176470588,
-      "Inherited": 20.431654676258994,
-      "Lao": 78.3132530120482,
-      "Latin": 67.15063520871144,
-      "Lisu": 97.95918367346938,
-      "Nko": 87.09677419354838,
-      "Ogham": 100.0,
-      "Old_Italic": 89.74358974358975,
-      "Tifinagh": 93.22033898305084
-    }
-  },
-  {
-    "font": "Doulos SIL",
-    "scripts": {
-      "Bopomofo": 2.5974025974025974,
-      "Common": 5.648986632169038,
-      "Coptic": 1.4598540145985401,
-      "Cyrillic": 65.94488188976378,
-      "Greek": 7.6923076923076925,
-      "Inherited": 24.89208633093525,
-      "Latin": 82.335148215366
     }
   },
   {
@@ -427,53 +263,6 @@
     }
   },
   {
-    "font": "Fira Math",
-    "scripts": {
-      "Common": 11.71841310909875,
-      "Cyrillic": 20.47244094488189,
-      "Greek": 15.96153846153846,
-      "Inherited": 11.223021582733812,
-      "Latin": 12.94615849969752
-    }
-  },
-  {
-    "font": "Fira Sans",
-    "scripts": {
-      "Common": 2.792151789564467,
-      "Cyrillic": 56.69291338582677,
-      "Greek": 67.6923076923077,
-      "Inherited": 9.352517985611511,
-      "Latin": 45.5535390199637
-    }
-  },
-  {
-    "font": "FreeSans",
-    "scripts": {
-      "Armenian": 92.92929292929293,
-      "Bengali": 93.87755102040816,
-      "Bopomofo": 2.5974025974025974,
-      "Canadian_Aboriginal": 97.7961432506887,
-      "Cherokee": 49.41860465116279,
-      "Common": 10.46787408365675,
-      "Cyrillic": 52.362204724409445,
-      "Devanagari": 73.33333333333333,
-      "Georgian": 42.19653179190752,
-      "Greek": 63.07692307692307,
-      "Gurmukhi": 98.75,
-      "Hebrew": 75.0,
-      "Inherited": 21.72661870503597,
-      "Latin": 53.055051421657595,
-      "Malayalam": 83.05084745762711,
-      "Old_Persian": 100.0,
-      "Osmanya": 100.0,
-      "Phoenician": 100.0,
-      "Syriac": 87.5,
-      "Tifinagh": 96.61016949152543,
-      "Ugaritic": 100.0,
-      "Vai": 100.0
-    }
-  },
-  {
     "font": "Gentium",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
@@ -528,16 +317,6 @@
     }
   },
   {
-    "font": "Harmattan",
-    "scripts": {
-      "Arabic": 30.44077134986226,
-      "Common": 1.8542475204829667,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.460431654676259,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
     "font": "Hibur Mono",
     "scripts": {
       "Common": 1.1535144458818456,
@@ -545,108 +324,6 @@
       "Greek": 0.19230769230769232,
       "Inherited": 2.014388489208633,
       "Latin": 16.999395039322444
-    }
-  },
-  {
-    "font": "IBM Plex Math",
-    "scripts": {
-      "Common": 34.152652005174645,
-      "Cyrillic": 21.062992125984252,
-      "Greek": 62.69230769230769,
-      "Hiragana": 0.2617801047120419,
-      "Inherited": 15.107913669064748,
-      "Latin": 40.77434966727162
-    }
-  },
-  {
-    "font": "IBM Plex Mono",
-    "scripts": {
-      "Common": 4.527813712807244,
-      "Cyrillic": 38.188976377952756,
-      "Greek": 0.38461538461538464,
-      "Inherited": 3.4532374100719423,
-      "Latin": 24.500907441016334
-    }
-  },
-  {
-    "font": "IBM Plex Sans",
-    "scripts": {
-      "Common": 2.436394997843898,
-      "Cyrillic": 38.188976377952756,
-      "Greek": 13.653846153846153,
-      "Inherited": 3.0215827338129495,
-      "Latin": 22.807017543859647
-    }
-  },
-  {
-    "font": "IBM Plex Sans Arabic",
-    "scripts": {
-      "Arabic": 45.24793388429752,
-      "Common": 2.2423458387235877,
-      "Greek": 0.38461538461538464,
-      "Inherited": 3.597122302158273,
-      "Latin": 8.22746521476104
-    }
-  },
-  {
-    "font": "IBM Plex Sans Devanagari",
-    "scripts": {
-      "Common": 2.166882276843467,
-      "Devanagari": 60.60606060606061,
-      "Greek": 0.38461538461538464,
-      "Inherited": 2.158273381294964,
-      "Latin": 8.22746521476104
-    }
-  },
-  {
-    "font": "IBM Plex Sans Hebrew",
-    "scripts": {
-      "Common": 2.1345407503234153,
-      "Greek": 0.38461538461538464,
-      "Hebrew": 61.76470588235294,
-      "Inherited": 1.870503597122302,
-      "Latin": 8.22746521476104
-    }
-  },
-  {
-    "font": "IBM Plex Sans Thai",
-    "scripts": {
-      "Common": 2.1884432945235015,
-      "Greek": 0.38461538461538464,
-      "Inherited": 0.7194244604316548,
-      "Latin": 8.22746521476104,
-      "Thai": 100.0
-    }
-  },
-  {
-    "font": "IBM Plex Sans Thai Looped",
-    "scripts": {
-      "Common": 2.1884432945235015,
-      "Greek": 0.38461538461538464,
-      "Inherited": 0.7194244604316548,
-      "Latin": 8.22746521476104,
-      "Thai": 100.0
-    }
-  },
-  {
-    "font": "IBM Plex Serif",
-    "scripts": {
-      "Common": 2.4471755066839154,
-      "Cyrillic": 38.188976377952756,
-      "Greek": 14.23076923076923,
-      "Inherited": 3.4532374100719423,
-      "Latin": 24.500907441016334
-    }
-  },
-  {
-    "font": "Idiqlat",
-    "scripts": {
-      "Arabic": 0.06887052341597796,
-      "Common": 1.8542475204829667,
-      "Greek": 0.38461538461538464,
-      "Inherited": 5.0359712230215825,
-      "Latin": 7.683000604960677,
-      "Syriac": 86.36363636363636
     }
   },
   {
@@ -681,8 +358,8 @@
     "font": "Jigmo",
     "scripts": {
       "Bopomofo": 97.40259740259741,
-      "Common": 4.614057783527382,
-      "Han": 27.481809737595793,
+      "Common": 4.592496765847348,
+      "Han": 27.479874603297468,
       "Hangul": 99.9659255473209,
       "Hiragana": 99.73821989528795,
       "Inherited": 0.8633093525179856,
@@ -694,7 +371,7 @@
     "font": "Jigmo2",
     "scripts": {
       "Common": 0.4743423889607589,
-      "Han": 59.51892561343757,
+      "Han": 59.501509404752696,
       "Latin": 3.145795523290986
     }
   },
@@ -702,7 +379,7 @@
     "font": "Jigmo3",
     "scripts": {
       "Common": 0.4743423889607589,
-      "Han": 12.994426813220839,
+      "Han": 8.835823206130506,
       "Latin": 3.145795523290986
     }
   },
@@ -728,16 +405,6 @@
     }
   },
   {
-    "font": "Kay Pho Du",
-    "scripts": {
-      "Common": 1.5523932729624839,
-      "Greek": 0.38461538461538464,
-      "Inherited": 3.884892086330935,
-      "Kayah_Li": 100.0,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
     "font": "Kedebideri",
     "scripts": {
       "Beria_Erfe": 100.0,
@@ -745,190 +412,6 @@
       "Greek": 0.38461538461538464,
       "Inherited": 3.3093525179856114,
       "Latin": 7.683000604960677
-    }
-  },
-  {
-    "font": "Khitan Small Linear",
-    "scripts": {
-      "Common": 0.5821474773609314,
-      "Inherited": 0.14388489208633093,
-      "Khitan_Small_Script": 98.9517819706499,
-      "Latin": 3.145795523290986
-    }
-  },
-  {
-    "font": "Lateef",
-    "scripts": {
-      "Arabic": 32.02479338842975,
-      "Common": 1.8542475204829667,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.460431654676259,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
-    "font": "Latin Modern Math",
-    "scripts": {
-      "Common": 17.421302285467874,
-      "Greek": 10.961538461538462,
-      "Inherited": 8.201438848920864,
-      "Latin": 19.056261343012704
-    }
-  },
-  {
-    "font": "Latin Modern Mono",
-    "scripts": {
-      "Common": 1.5847347994825356,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 25.650332728372653
-    }
-  },
-  {
-    "font": "Latin Modern Mono Caps",
-    "scripts": {
-      "Common": 1.5847347994825356,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 25.58983666061706
-    }
-  },
-  {
-    "font": "Latin Modern Mono Light",
-    "scripts": {
-      "Common": 1.5847347994825356,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 25.650332728372653
-    }
-  },
-  {
-    "font": "Latin Modern Mono Light Cond",
-    "scripts": {
-      "Common": 1.5847347994825356,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 25.650332728372653
-    }
-  },
-  {
-    "font": "Latin Modern Mono Prop",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Mono Prop Light",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Mono Slanted",
-    "scripts": {
-      "Common": 1.5847347994825356,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 25.650332728372653
-    }
-  },
-  {
-    "font": "Latin Modern Roman",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Roman Caps",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 25.710828796128247
-    }
-  },
-  {
-    "font": "Latin Modern Roman Demi",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Roman Dunhill",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Roman Slanted",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Roman Unslanted",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Sans",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Sans Demi Cond",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Latin Modern Sans Quotation",
-    "scripts": {
-      "Common": 1.6170763260025873,
-      "Greek": 4.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.073805202661827
-    }
-  },
-  {
-    "font": "Lato",
-    "scripts": {
-      "Bopomofo": 2.5974025974025974,
-      "Common": 3.9025442000862443,
-      "Coptic": 10.218978102189782,
-      "Cyrillic": 54.13385826771654,
-      "Greek": 69.03846153846153,
-      "Inherited": 19.280575539568346,
-      "Latin": 61.464004839685416
     }
   },
   {
@@ -971,65 +454,10 @@
     }
   },
   {
-    "font": "Libertinus Math",
-    "scripts": {
-      "Bopomofo": 2.5974025974025974,
-      "Common": 21.269943941354033,
-      "Cyrillic": 45.66929133858268,
-      "Greek": 66.34615384615384,
-      "Hebrew": 39.705882352941174,
-      "Inherited": 17.553956834532375,
-      "Latin": 55.898366606170605
-    }
-  },
-  {
-    "font": "Libre Franklin",
-    "scripts": {
-      "Common": 1.8973695558430357,
-      "Cyrillic": 46.45669291338583,
-      "Greek": 0.9615384615384616,
-      "Inherited": 3.4532374100719423,
-      "Latin": 28.85662431941924
-    }
-  },
-  {
-    "font": "linja lipamanka",
-    "scripts": {
-      "Common": 0.48512289780077616,
-      "Latin": 3.871748336358137
-    }
-  },
-  {
-    "font": "linja sike 5",
-    "scripts": {
-      "Common": 1.0133678309616214,
-      "Inherited": 2.302158273381295,
-      "Latin": 14.882032667876588
-    }
-  },
-  {
-    "font": "Lisu Bosa",
-    "scripts": {
-      "Common": 1.5416127641224666,
-      "Greek": 0.38461538461538464,
-      "Inherited": 2.7338129496402876,
-      "Latin": 7.683000604960677,
-      "Lisu": 100.0
-    }
-  },
-  {
     "font": "Madan",
     "scripts": {
       "Common": 0.45278137128072443,
       "Devanagari": 43.03030303030303
-    }
-  },
-  {
-    "font": "Mallige_unicode",
-    "scripts": {
-      "Common": 0.4312203536006899,
-      "Latin": 3.2062915910465817,
-      "Tulu_Tigalari": 97.5
     }
   },
   {
@@ -1040,60 +468,6 @@
       "Inherited": 2.7338129496402876,
       "Latin": 7.683000604960677,
       "Lepcha": 100.0
-    }
-  },
-  {
-    "font": "MnSymbol",
-    "scripts": {
-      "Common": 4.646399310047434,
-      "Inherited": 0.8633093525179856,
-      "Latin": 1.572897761645493
-    }
-  },
-  {
-    "font": "Montserrat",
-    "scripts": {
-      "Common": 2.425614489003881,
-      "Cyrillic": 46.8503937007874,
-      "Greek": 1.9230769230769231,
-      "Inherited": 7.625899280575539,
-      "Latin": 47.428917120387176
-    }
-  },
-  {
-    "font": "Namdhinggo",
-    "scripts": {
-      "Common": 1.5955153083225526,
-      "Greek": 0.576923076923077,
-      "Inherited": 2.7338129496402876,
-      "Latin": 7.683000604960677,
-      "Limbu": 100.0
-    }
-  },
-  {
-    "font": "NanumBarunGothic YetHangul",
-    "scripts": {
-      "Common": 8.398016386373437,
-      "Cyrillic": 12.992125984251967,
-      "Greek": 9.615384615384617,
-      "Han": 4.841706014397399,
-      "Hangul": 99.51443904932276,
-      "Hiragana": 21.727748691099478,
-      "Katakana": 26.299694189602445,
-      "Latin": 9.376890502117362
-    }
-  },
-  {
-    "font": "NanumMyeongjo YetHangul",
-    "scripts": {
-      "Common": 7.416990081931867,
-      "Cyrillic": 12.992125984251967,
-      "Greek": 9.423076923076923,
-      "Han": 4.84267358154656,
-      "Hangul": 99.51443904932276,
-      "Hiragana": 21.727748691099478,
-      "Katakana": 26.299694189602445,
-      "Latin": 9.43738656987296
     }
   },
   {
@@ -1110,8 +484,8 @@
   {
     "font": "NewGardiner",
     "scripts": {
-      "Common": 0.11858559724018973,
-      "Egyptian_Hieroglyphs": 100.0,
+      "Common": 0.129366106080207,
+      "Egyptian_Hieroglyphs": 88.87365328109696,
       "Inherited": 1.0071942446043165
     }
   },
@@ -1162,24 +536,6 @@
     }
   },
   {
-    "font": "Nokia Pure HL KLGN",
-    "scripts": {
-      "Common": 1.2397585166019836,
-      "Greek": 0.38461538461538464,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
-    "font": "Nokyung",
-    "scripts": {
-      "Common": 1.7033203967227253,
-      "Greek": 0.576923076923077,
-      "Inherited": 3.884892086330935,
-      "Latin": 7.683000604960677,
-      "New_Tai_Lue": 100.0
-    }
-  },
-  {
     "font": "Noto Color Emoji",
     "scripts": {
       "Common": 16.009055627425614,
@@ -1191,6 +547,14 @@
     "scripts": {
       "Common": 16.009055627425614,
       "Inherited": 0.5755395683453237
+    }
+  },
+  {
+    "font": "Noto Fangsong KSS Rotated",
+    "scripts": {
+      "Common": 0.18326865028029324,
+      "Han": 0.008708104342441366,
+      "Khitan_Small_Script": 98.74213836477988
     }
   },
   {
@@ -1310,6 +674,14 @@
     "scripts": {
       "Avestan": 100.0,
       "Common": 0.0646830530401035,
+      "Inherited": 0.28776978417266186
+    }
+  },
+  {
+    "font": "Noto Sans Balinese",
+    "scripts": {
+      "Balinese": 97.63779527559055,
+      "Common": 0.053902544200086236,
       "Inherited": 0.28776978417266186
     }
   },
@@ -2822,6 +2194,14 @@
     }
   },
   {
+    "font": "Noto Sans Sunuwar",
+    "scripts": {
+      "Common": 0.31263475636050025,
+      "Inherited": 1.4388489208633095,
+      "Sunuwar": 100.0
+    }
+  },
+  {
     "font": "Noto Sans Syloti Nagri",
     "scripts": {
       "Bengali": 10.204081632653061,
@@ -3468,6 +2848,15 @@
     }
   },
   {
+    "font": "Noto Serif Hentaigana",
+    "scripts": {
+      "Common": 0.0215610176800345,
+      "Hiragana": 74.86910994764398,
+      "Inherited": 0.28776978417266186,
+      "Katakana": 1.2232415902140672
+    }
+  },
+  {
     "font": "Noto Serif Kannada",
     "scripts": {
       "Common": 0.7007330746011212,
@@ -3713,6 +3102,14 @@
     }
   },
   {
+    "font": "Noto Serif Todhri",
+    "scripts": {
+      "Common": 0.0646830530401035,
+      "Inherited": 1.4388489208633095,
+      "Todhri": 100.0
+    }
+  },
+  {
     "font": "Noto Serif Toto",
     "scripts": {
       "Common": 0.03234152652005175,
@@ -3747,16 +3144,6 @@
     "scripts": {
       "Common": 1.2828805519620525,
       "Inherited": 9.928057553956835
-    }
-  },
-  {
-    "font": "Nuosu SIL",
-    "scripts": {
-      "Common": 2.425614489003881,
-      "Greek": 0.38461538461538464,
-      "Inherited": 2.7338129496402876,
-      "Latin": 7.743496672716274,
-      "Yi": 100.0
     }
   },
   {
@@ -3800,16 +3187,6 @@
     }
   },
   {
-    "font": "Padauk Book",
-    "scripts": {
-      "Common": 0.5929279862009487,
-      "Inherited": 0.4316546762589928,
-      "Latin": 3.145795523290986,
-      "Myanmar": 91.76954732510289,
-      "Tagalog": 4.3478260869565215
-    }
-  },
-  {
     "font": "PakType Naskh Basic",
     "scripts": {
       "Arabic": 48.00275482093664,
@@ -3834,17 +3211,6 @@
       "Common": 2.1453212591634325,
       "Inherited": 2.014388489208633,
       "Latin": 7.017543859649122
-    }
-  },
-  {
-    "font": "Payap Lanna",
-    "scripts": {
-      "Common": 1.5092712376024149,
-      "Greek": 0.38461538461538464,
-      "Inherited": 2.7338129496402876,
-      "Latin": 7.683000604960677,
-      "Tai_Tham": 99.21259842519686,
-      "Thai": 1.1627906976744187
     }
   },
   {
@@ -3958,22 +3324,6 @@
     }
   },
   {
-    "font": "Red Hat Display",
-    "scripts": {
-      "Common": 1.4445881845623114,
-      "Inherited": 2.158273381294964,
-      "Latin": 15.486993345432548
-    }
-  },
-  {
-    "font": "Red Hat Text",
-    "scripts": {
-      "Common": 1.4445881845623114,
-      "Inherited": 2.158273381294964,
-      "Latin": 15.486993345432548
-    }
-  },
-  {
     "font": "RIT Meera New",
     "scripts": {
       "Common": 0.9055627425614489,
@@ -3992,20 +3342,10 @@
     }
   },
   {
-    "font": "Ruwudu",
-    "scripts": {
-      "Arabic": 8.81542699724518,
-      "Common": 1.8003449762828805,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.460431654676259,
-      "Latin": 7.683000604960677
-    }
-  },
-  {
     "font": "Scheherazade New",
     "scripts": {
       "Arabic": 32.02479338842975,
-      "Common": 1.8542475204829667,
+      "Common": 1.8650280293229842,
       "Greek": 0.38461538461538464,
       "Inherited": 4.460431654676259,
       "Latin": 7.683000604960677
@@ -4018,78 +3358,13 @@
     }
   },
   {
-    "font": "Shimenkan",
-    "scripts": {
-      "Common": 2.393272962483829,
-      "Greek": 0.38461538461538464,
-      "Han": 0.0009675671491601518,
-      "Inherited": 5.755395683453238,
-      "Latin": 25.771324863883848,
-      "Miao": 100.0
-    }
-  },
-  {
-    "font": "Shimenkan Book",
-    "scripts": {
-      "Common": 2.393272962483829,
-      "Greek": 0.38461538461538464,
-      "Han": 0.0009675671491601518,
-      "Inherited": 5.755395683453238,
-      "Latin": 25.771324863883848,
-      "Miao": 100.0
-    }
-  },
-  {
-    "font": "Shimenkan Extra Light",
-    "scripts": {
-      "Common": 2.393272962483829,
-      "Greek": 0.38461538461538464,
-      "Han": 0.0009675671491601518,
-      "Inherited": 5.755395683453238,
-      "Latin": 25.771324863883848,
-      "Miao": 100.0
-    }
-  },
-  {
-    "font": "Shimenkan Light",
-    "scripts": {
-      "Common": 2.393272962483829,
-      "Greek": 0.38461538461538464,
-      "Han": 0.0009675671491601518,
-      "Inherited": 5.755395683453238,
-      "Latin": 25.771324863883848,
-      "Miao": 100.0
-    }
-  },
-  {
-    "font": "sitelen seli kiwen asuki",
-    "scripts": {
-      "Bopomofo": 2.5974025974025974,
-      "Common": 3.9672272531263473,
-      "Greek": 1.5384615384615385,
-      "Han": 0.0019351342983203036,
-      "Inherited": 4.892086330935252,
-      "Latin": 26.678765880217785
-    }
-  },
-  {
-    "font": "sitelen seli kiwen juniko",
-    "scripts": {
-      "Bopomofo": 2.5974025974025974,
-      "Common": 3.9672272531263473,
-      "Greek": 1.5384615384615385,
-      "Han": 0.0019351342983203036,
-      "Inherited": 4.892086330935252,
-      "Latin": 26.678765880217785
-    }
-  },
-  {
     "font": "sitelen seli kiwen mono asuki",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
-      "Common": 3.9672272531263473,
+      "Common": 4.182837429926693,
+      "Egyptian_Hieroglyphs": 0.01958863858961802,
       "Greek": 1.5384615384615385,
-      "Han": 0.0019351342983203036,
+      "Han": 0.006772970044121062,
       "Inherited": 4.892086330935252,
       "Latin": 26.678765880217785
     }
@@ -4098,91 +3373,12 @@
     "font": "sitelen seli kiwen mono juniko",
     "scripts": {
       "Bopomofo": 2.5974025974025974,
-      "Common": 3.9672272531263473,
+      "Common": 4.182837429926693,
+      "Egyptian_Hieroglyphs": 0.01958863858961802,
       "Greek": 1.5384615384615385,
-      "Han": 0.0019351342983203036,
+      "Han": 0.006772970044121062,
       "Inherited": 4.892086330935252,
       "Latin": 26.678765880217785
-    }
-  },
-  {
-    "font": "Sophia Nubian",
-    "scripts": {
-      "Common": 1.2397585166019836,
-      "Coptic": 24.817518248175183,
-      "Greek": 0.7692307692307693,
-      "Inherited": 0.4316546762589928,
-      "Latin": 8.52994555353902
-    }
-  },
-  {
-    "font": "Source Code Pro",
-    "scripts": {
-      "Common": 4.969814575247952,
-      "Cyrillic": 29.527559055118108,
-      "Greek": 18.653846153846153,
-      "Inherited": 7.76978417266187,
-      "Latin": 34.24077434966727
-    }
-  },
-  {
-    "font": "Source Sans 3",
-    "scripts": {
-      "Common": 3.859422164726175,
-      "Cyrillic": 30.708661417322837,
-      "Greek": 61.346153846153854,
-      "Inherited": 9.06474820143885,
-      "Latin": 43.43617664851785
-    }
-  },
-  {
-    "font": "Source Serif 4",
-    "scripts": {
-      "Common": 2.457956015523933,
-      "Cyrillic": 29.527559055118108,
-      "Greek": 14.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.860254083484573
-    }
-  },
-  {
-    "font": "Source Serif 4 Caption",
-    "scripts": {
-      "Common": 2.457956015523933,
-      "Cyrillic": 29.527559055118108,
-      "Greek": 14.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.860254083484573
-    }
-  },
-  {
-    "font": "Source Serif 4 Display",
-    "scripts": {
-      "Common": 2.457956015523933,
-      "Cyrillic": 29.527559055118108,
-      "Greek": 14.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.860254083484573
-    }
-  },
-  {
-    "font": "Source Serif 4 SmText",
-    "scripts": {
-      "Common": 2.457956015523933,
-      "Cyrillic": 29.527559055118108,
-      "Greek": 14.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.860254083484573
-    }
-  },
-  {
-    "font": "Source Serif 4 Subhead",
-    "scripts": {
-      "Common": 2.457956015523933,
-      "Cyrillic": 29.527559055118108,
-      "Greek": 14.807692307692308,
-      "Inherited": 3.0215827338129495,
-      "Latin": 26.860254083484573
     }
   },
   {
@@ -4206,28 +3402,19 @@
     }
   },
   {
-    "font": "Symbols Nerd Font Mono",
+    "font": "Symbola",
     "scripts": {
-      "Common": 0.1509271237602415
-    }
-  },
-  {
-    "font": "Tagmukay",
-    "scripts": {
-      "Common": 1.0564898663216904,
-      "Inherited": 2.158273381294964,
-      "Latin": 10.042347247428918,
-      "Tifinagh": 45.76271186440678
-    }
-  },
-  {
-    "font": "Tai Heritage Pro",
-    "scripts": {
-      "Common": 1.6601983613626563,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.460431654676259,
-      "Latin": 14.519056261343014,
-      "Tai_Viet": 100.0
+      "Arabic": 0.6887052341597797,
+      "Bopomofo": 2.5974025974025974,
+      "Braille": 100.0,
+      "Common": 70.65545493747305,
+      "Coptic": 100.0,
+      "Cyrillic": 87.20472440944881,
+      "Greek": 99.61538461538461,
+      "Han": 0.0009675671491601518,
+      "Hiragana": 0.5235602094240838,
+      "Inherited": 40.431654676258994,
+      "Latin": 78.52389594676346
     }
   },
   {
@@ -4239,12 +3426,6 @@
       "Latin": 16.575922565033274,
       "Tangut": 97.91814190624557,
       "Tibetan": 2.898550724637681
-    }
-  },
-  {
-    "font": "Temml-Script",
-    "scripts": {
-      "Common": 0.3773178094006037
     }
   },
   {
@@ -4261,31 +3442,12 @@
     }
   },
   {
-    "font": "Tirra",
-    "scripts": {
-      "Common": 1.6386373436826216,
-      "Greek": 0.38461538461538464,
-      "Inherited": 4.892086330935252,
-      "Latin": 10.405323653962492,
-      "Tifinagh": 100.0
-    }
-  },
-  {
     "font": "TuluBaravu",
     "scripts": {
       "Common": 1.347563605002156,
       "Inherited": 0.28776978417266186,
       "Latin": 15.063520871143377,
       "Tulu_Tigalari": 100.0
-    }
-  },
-  {
-    "font": "UFSTangutFixup",
-    "scripts": {
-      "Common": 0.5390254420008624,
-      "Inherited": 0.28776978417266186,
-      "Jurchen": 100.0,
-      "Tangut": 2.138507293584478
     }
   },
   {
@@ -4499,158 +3661,6 @@
     }
   },
   {
-    "font": "Unifont-JP",
-    "scripts": {
-      "Arabic": 83.88429752066115,
-      "Armenian": 100.0,
-      "Balinese": 100.0,
-      "Bamum": 13.39421613394216,
-      "Batak": 100.0,
-      "Bengali": 97.95918367346938,
-      "Bopomofo": 100.0,
-      "Braille": 100.0,
-      "Buginese": 100.0,
-      "Buhid": 100.0,
-      "Canadian_Aboriginal": 97.7961432506887,
-      "Cham": 100.0,
-      "Cherokee": 100.0,
-      "Common": 39.62915049590341,
-      "Coptic": 100.0,
-      "Cyrillic": 87.5984251968504,
-      "Devanagari": 93.33333333333333,
-      "Ethiopic": 94.64627151051626,
-      "Georgian": 100.0,
-      "Glagolitic": 71.64179104477611,
-      "Greek": 70.76923076923077,
-      "Gujarati": 100.0,
-      "Gurmukhi": 100.0,
-      "Han": 29.25826302345383,
-      "Hangul": 100.0,
-      "Hanunoo": 100.0,
-      "Hebrew": 100.0,
-      "Hiragana": 23.298429319371728,
-      "Inherited": 51.36690647482014,
-      "Javanese": 100.0,
-      "Kannada": 100.0,
-      "Katakana": 91.43730886850153,
-      "Kayah_Li": 100.0,
-      "Khmer": 100.0,
-      "Lao": 100.0,
-      "Latin": 84.99697519661223,
-      "Lepcha": 100.0,
-      "Limbu": 100.0,
-      "Lisu": 97.95918367346938,
-      "Malayalam": 100.0,
-      "Mandaic": 100.0,
-      "Meetei_Mayek": 100.0,
-      "Mongolian": 92.26190476190477,
-      "Myanmar": 91.76954732510289,
-      "New_Tai_Lue": 100.0,
-      "Nko": 100.0,
-      "Ogham": 100.0,
-      "Ol_Chiki": 100.0,
-      "Oriya": 100.0,
-      "Phags_Pa": 100.0,
-      "Rejang": 100.0,
-      "Runic": 100.0,
-      "Samaritan": 100.0,
-      "Saurashtra": 100.0,
-      "Sinhala": 81.98198198198197,
-      "Sundanese": 100.0,
-      "Syloti_Nagri": 100.0,
-      "Syriac": 100.0,
-      "Tagalog": 100.0,
-      "Tagbanwa": 100.0,
-      "Tai_Le": 100.0,
-      "Tai_Tham": 100.0,
-      "Tai_Viet": 100.0,
-      "Tamil": 58.536585365853654,
-      "Telugu": 100.0,
-      "Thaana": 100.0,
-      "Thai": 100.0,
-      "Tibetan": 100.0,
-      "Tifinagh": 100.0,
-      "Vai": 100.0,
-      "Yi": 100.0
-    }
-  },
-  {
-    "font": "Unifont-T",
-    "scripts": {
-      "Arabic": 83.88429752066115,
-      "Armenian": 100.0,
-      "Balinese": 100.0,
-      "Bamum": 13.39421613394216,
-      "Batak": 100.0,
-      "Bengali": 97.95918367346938,
-      "Bopomofo": 100.0,
-      "Braille": 100.0,
-      "Buginese": 100.0,
-      "Buhid": 100.0,
-      "Canadian_Aboriginal": 97.7961432506887,
-      "Cham": 100.0,
-      "Cherokee": 100.0,
-      "Common": 39.62915049590341,
-      "Coptic": 100.0,
-      "Cyrillic": 87.5984251968504,
-      "Devanagari": 93.33333333333333,
-      "Ethiopic": 94.64627151051626,
-      "Georgian": 100.0,
-      "Glagolitic": 71.64179104477611,
-      "Greek": 70.76923076923077,
-      "Gujarati": 100.0,
-      "Gurmukhi": 100.0,
-      "Han": 27.47890703614831,
-      "Hangul": 100.0,
-      "Hanunoo": 100.0,
-      "Hebrew": 100.0,
-      "Hiragana": 23.298429319371728,
-      "Inherited": 51.36690647482014,
-      "Javanese": 100.0,
-      "Kannada": 100.0,
-      "Katakana": 91.43730886850153,
-      "Kayah_Li": 100.0,
-      "Khmer": 100.0,
-      "Lao": 100.0,
-      "Latin": 84.99697519661223,
-      "Lepcha": 100.0,
-      "Limbu": 100.0,
-      "Lisu": 97.95918367346938,
-      "Malayalam": 100.0,
-      "Mandaic": 100.0,
-      "Meetei_Mayek": 100.0,
-      "Mongolian": 92.26190476190477,
-      "Myanmar": 91.76954732510289,
-      "New_Tai_Lue": 100.0,
-      "Nko": 100.0,
-      "Ogham": 100.0,
-      "Ol_Chiki": 100.0,
-      "Oriya": 100.0,
-      "Phags_Pa": 100.0,
-      "Rejang": 100.0,
-      "Runic": 100.0,
-      "Samaritan": 100.0,
-      "Saurashtra": 100.0,
-      "Sinhala": 81.98198198198197,
-      "Sundanese": 100.0,
-      "Syloti_Nagri": 100.0,
-      "Syriac": 100.0,
-      "Tagalog": 100.0,
-      "Tagbanwa": 100.0,
-      "Tai_Le": 100.0,
-      "Tai_Tham": 100.0,
-      "Tai_Viet": 100.0,
-      "Tamil": 58.536585365853654,
-      "Telugu": 100.0,
-      "Thaana": 100.0,
-      "Thai": 100.0,
-      "Tibetan": 100.0,
-      "Tifinagh": 100.0,
-      "Vai": 100.0,
-      "Yi": 100.0
-    }
-  },
-  {
     "font": "URW Bookman",
     "scripts": {
       "Common": 3.3850797757654165,
@@ -4668,14 +3678,6 @@
       "Greek": 14.23076923076923,
       "Inherited": 0.14388489208633093,
       "Latin": 16.273442226255295
-    }
-  },
-  {
-    "font": "Utopia",
-    "scripts": {
-      "Common": 1.1211729193617939,
-      "Greek": 0.19230769230769232,
-      "Latin": 7.80399274047187
     }
   },
   {

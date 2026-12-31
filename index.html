@@ -1,50 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>codepoint → fonts</title>
     <style>
-     :root {
-       color-scheme: light dark;
-       --none-bg: #f3dada;
-       --other-bg: #eadbc8;
-       --yes-bg: #d9eadb;
-     }
-     @media (prefers-color-scheme: dark) {
-       :root {
-         --none-bg: #572d32;
-         --other-bg: #59432e;
-         --yes-bg: #244d36;
-       }
-     }
-     input, select, button { font: inherit; }
-     #toolbar { position: sticky; top: 0; z-index: 2; padding: .5rem 0; background: Canvas; }
-     #controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-     label { font-size: .9rem; }
-     #status { margin-top: .5rem; }
-     #legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; font-size: .8rem; }
-     #legend[hidden] { display: none; }
-     .legend-item { display: flex; align-items: center; gap: .25rem; padding: .1rem .3rem; }
-     .legend-item[data-support="unsupported"] { background: var(--none-bg); }
-     .legend-item[data-support="other"] { background: var(--other-bg); }
-     .legend-item[data-support="selected"] { background: var(--yes-bg); }
-     #results { margin-top: 1rem; }
-     #results.font-results { display: grid; grid-template-columns: min-content min-content min-content; gap: .7rem 2rem; align-items: baseline; }
-     #results.hide-italic { grid-template-columns: min-content min-content; }
-     #results.hide-italic .italic-cell { display: none; }
-     .font-name { white-space: nowrap; font-size: .9rem; }
-     .glyph { font-size: 2rem; line-height: 1; }
-     .no-italic { color: #777; font-size: .9rem; font-style: italic; }
-     #characters { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: .4rem; margin-top: 1rem; }
-     #more { height: 1px; }
-     .character { min-width: 0; padding: .25rem; border: 1px solid #888; text-align: center; }
-     .character[data-support="unsupported"] { background: var(--none-bg); }
-     .character[data-support="other"] { background: var(--other-bg); }
-     .character[data-support="selected"] { background: var(--yes-bg); }
-     .character-glyph { display: block; font-size: 2rem; line-height: 1.35; white-space: nowrap; }
-     .character-codepoint { display: block; font: .75rem monospace; }
-     .character-mark { display: block; font-size: 1rem; line-height: 1.2; }
+      :root {
+        color-scheme: light dark;
+        --none-bg: #f3dada;
+        --other-bg: #eadbc8;
+        --yes-bg: #d9eadb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --none-bg: #572d32;
+          --other-bg: #59432e;
+          --yes-bg: #244d36;
+        }
+      }
+      input, select, button {
+        font: inherit;
+      }
+      #toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 0.5rem 0;
+        background: Canvas;
+      }
+      #collection-controls {
+        position: relative;
+      }
+      #collection-options {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 3;
+        max-height: 20rem;
+        overflow-y: auto;
+        min-width: 100%;
+        background: Canvas;
+        border: 1px solid GrayText;
+      }
+      #collection-options[hidden] {
+        display: none;
+      }
+      .collection-option {
+        display: block;
+        width: 100%;
+        padding: 0.35rem 0.5rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .collection-option:hover, .collection-option[aria-selected="true"] {
+        background: Highlight;
+        color: HighlightText;
+      }
+      #controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      label {
+        font-size: 0.9rem;
+      }
+      #status {
+        margin-top: 0.5rem;
+      }
+      #legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+      }
+      #legend[hidden] {
+        display: none;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.1rem 0.3rem;
+      }
+      .legend-item[data-support="unsupported"] {
+        background: var(--none-bg);
+      }
+      .legend-item[data-support="other"] {
+        background: var(--other-bg);
+      }
+      .legend-item[data-support="selected"] {
+        background: var(--yes-bg);
+      }
+      #results {
+        margin-top: 1rem;
+      }
+      #results.font-results {
+        display: grid;
+        grid-template-columns: min-content min-content min-content;
+        gap: 0.7rem 2rem;
+        align-items: baseline;
+      }
+      #results.hide-italic {
+        grid-template-columns: min-content min-content;
+      }
+      #results.hide-italic .italic-cell {
+        display: none;
+      }
+      .font-name {
+        white-space: nowrap;
+        font-size: 0.9rem;
+      }
+      .glyph {
+        font-size: 2rem;
+        line-height: 1;
+      }
+      .no-italic {
+        color: #777;
+        font-size: 0.9rem;
+        font-style: italic;
+      }
+      #characters {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+        gap: 0.4rem;
+        margin-top: 1rem;
+      }
+      #more {
+        height: 1px;
+      }
+      .character {
+        min-width: 0;
+        padding: 0.25rem;
+        border: 1px solid #888;
+        text-align: center;
+      }
+      .character[data-support="unsupported"] {
+        background: var(--none-bg);
+      }
+      .character[data-support="other"] {
+        background: var(--other-bg);
+      }
+      .character[data-support="selected"] {
+        background: var(--yes-bg);
+      }
+      .character-glyph {
+        display: block;
+        font-size: 2rem;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+      .character-codepoint {
+        display: block;
+        font: 0.75rem monospace;
+      }
+      .character-mark {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.2;
+      }
     </style>
   </head>
   <body>
@@ -60,20 +178,37 @@
           </select>
         </label>
         <div id="text-controls">
-          <label>Text <input id="text" placeholder="text" autocomplete="off"></label>
-          <label>Hex <input id="hex" placeholder="0041, 0301" autocomplete="off" spellcheck="false"></label>
+          <label>Text <input
+              id="text"
+              placeholder="text"
+              autocomplete="off"
+            ></label>
+          <label>Hex <input
+              id="hex"
+              placeholder="0041, 0301"
+              autocomplete="off"
+              spellcheck="false"
+            ></label>
           <button id="lookup" type="button">look up</button>
         </div>
         <div id="collection-controls" hidden>
           <label id="collection-label">Block
-            <select id="collection"></select>
+            <input
+              id="collection"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+            >
           </label>
+          <div id="collection-options" role="listbox" hidden></div>
         </div>
         <label id="font-control" hidden>Font <select id="font"></select></label>
-        <label id="italic-control"><input type="checkbox" id="italic-toggle"> show italic</label>
+        <label id="italic-control"><input type="checkbox" id="italic-toggle">
+          show italic</label>
       </div>
       <div id="legend" aria-label="Character support legend">
-        <span class="legend-item" data-support="unsupported">■ unsupported</span>
+        <span class="legend-item" data-support="unsupported"
+        >■ unsupported</span>
         <span class="legend-item" data-support="other">▲ other font</span>
         <span class="legend-item" data-support="selected">● selected font</span>
       </div>
@@ -84,448 +219,587 @@
     <div id="more"></div>
 
     <script>
-     const $ = id => document.getElementById(id);
-     let fontRanges = [];
-     let blocks = [];
-     let scripts = [];
-     let fontsByCodepoint = new Map();
-     let dataReady = false;
-     let gridObserver = null;
-     const collectionSelections = { block: 'Basic Latin', script: 'Latin' };
+      const $ = id => document.getElementById(id);
+      let fontRanges = [];
+      let blocks = [];
+      let scripts = [];
+      let fontsByCodepoint = new Map();
+      let dataReady = false;
+      let gridObserver = null;
+      const collectionSelections = { block: "Basic Latin", script: "Latin" };
 
-     function parseRanges(ranges) {
-       return ranges.map(range => Array.isArray(range)
-                                ? [parseInt(range[0], 16), parseInt(range[1], 16)]
-                                : [parseInt(range, 16), parseInt(range, 16)]);
-     }
+      function parseRanges(ranges) {
+        return ranges.map(range =>
+          Array.isArray(range)
+            ? [parseInt(range[0], 16), parseInt(range[1], 16)]
+            : [parseInt(range, 16), parseInt(range, 16)]
+        );
+      }
 
-     function containsCodepoint(ranges, cp) {
-       return ranges.some(([start, end]) => start <= cp && cp <= end);
-     }
+      function containsCodepoint(ranges, cp) {
+        return ranges.some(([start, end]) => start <= cp && cp <= end);
+      }
 
-     function parseHexList(input) {
-       const parts = input.split(',').map(part => part.trim().replace(/^u\+/i, ''));
-       if (!parts.length || parts.some(part => !/^[0-9a-f]+$/i.test(part))) return null;
-       const codepoints = parts.map(part => Number.parseInt(part, 16));
-       if (codepoints.some(cp => cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff))) return null;
-       return codepoints;
-     }
+      function parseHexList(input) {
+        const parts = input.split(",").map(part =>
+          part.trim().replace(/^u\+/i, "")
+        );
+        if (!parts.length || parts.some(part => !/^[0-9a-f]+$/i.test(part))) {
+          return null;
+        }
+        const codepoints = parts.map(part => Number.parseInt(part, 16));
+        if (
+          codepoints.some(cp => cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff))
+        ) return null;
+        return codepoints;
+      }
 
-     function codepointsToString(codepoints) {
-       return codepoints.map(cp => String.fromCodePoint(cp)).join('');
-     }
+      function codepointsToString(codepoints) {
+        return codepoints.map(cp => String.fromCodePoint(cp)).join("");
+      }
 
-     function syncHexFromText() {
-       $('hex').value = [...$('text').value]
-         .map(char => char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'))
-         .join(', ');
-     }
+      function syncHexFromText() {
+        $("hex").value = [...$("text").value]
+          .map(char =>
+            char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")
+          )
+          .join(", ");
+      }
 
-     function syncTextFromHex() {
-       const codepoints = parseHexList($('hex').value);
-       if (codepoints) $('text').value = codepointsToString(codepoints);
-       else $('text').value = '';
-     }
+      function syncTextFromHex() {
+        const codepoints = parseHexList($("hex").value);
+        if (codepoints) $("text").value = codepointsToString(codepoints);
+        else $("text").value = "";
+      }
 
-     function setStatus(message) {
-       $('status').textContent = message;
-     }
+      function setStatus(message) {
+        $("status").textContent = message;
+      }
 
-     async function loadData() {
-       try {
-         const responses = await Promise.all([
-           fetch('./fonts.json'),
-           fetch('./blocks.json'),
-           fetch('./scripts.json')
-         ]);
-         for (const response of responses) {
-           if (!response.ok) throw new Error(`HTTP ${response.status} loading ${response.url}`);
-         }
-         const [fontData, blockData, scriptData] = await Promise.all(responses.map(response => response.json()));
-         fontRanges = fontData.map(entry => ({
-           font: entry.font,
-           italic: !!entry.italic,
-           ranges: parseRanges(entry.ranges)
-         }));
-         if (blockData.some(block => !Array.isArray(block.characters))) {
-           throw new Error('blocks.json is outdated; regenerate it with the updated generator');
-         }
-         blocks = blockData.map(block => ({
-           ...block,
-           characters: parseRanges(block.characters)
-         }));
-         scripts = scriptData.map(script => ({
-           ...script,
-           ranges: parseRanges(script.ranges),
-           characters: parseRanges(script.characters)
-         }));
-         for (const block of blocks) {
-           for (const [hex, fontList] of Object.entries(block.chars)) {
-             fontsByCodepoint.set(Number.parseInt(hex, 16), fontList);
-           }
-         }
-         populateFontSelect();
-         dataReady = true;
-         setStatus(`loaded ${fontRanges.length} fonts, ${blocks.length} blocks, and ${scripts.length} scripts`);
-         updateMode();
-       } catch (error) {
-         setStatus(`couldn't load font data: ${error.message}. Run the generator and serve index.html with its JSON files.`);
-       }
-     }
+      async function loadData() {
+        try {
+          const responses = await Promise.all([
+            fetch("./fonts.json"),
+            fetch("./blocks.json"),
+            fetch("./scripts.json"),
+          ]);
+          for (const response of responses) {
+            if (!response.ok) {
+              throw new Error(
+                `HTTP ${response.status} loading ${response.url}`,
+              );
+            }
+          }
+          const [fontData, blockData, scriptData] = await Promise.all(
+            responses.map(response => response.json()),
+          );
+          fontRanges = fontData.map(entry => ({
+            font: entry.font,
+            italic: !!entry.italic,
+            ranges: parseRanges(entry.ranges),
+          }));
+          if (blockData.some(block => !Array.isArray(block.characters))) {
+            throw new Error(
+              "blocks.json is outdated; regenerate it with the updated generator",
+            );
+          }
+          blocks = blockData.map(block => ({
+            ...block,
+            characters: parseRanges(block.characters),
+          }));
+          scripts = scriptData.map(script => ({
+            ...script,
+            ranges: parseRanges(script.ranges),
+            characters: parseRanges(script.characters),
+          }));
+          for (const block of blocks) {
+            for (const [hex, fontList] of Object.entries(block.chars)) {
+              fontsByCodepoint.set(Number.parseInt(hex, 16), fontList);
+            }
+          }
+          populateFontSelect();
+          dataReady = true;
+          setStatus(
+            `loaded ${fontRanges.length} fonts, ${blocks.length} blocks, and ${scripts.length} scripts`,
+          );
+          updateMode();
+        } catch (error) {
+          setStatus(
+            `couldn't load font data: ${error.message}. Run the generator and serve index.html with its JSON files.`,
+          );
+        }
+      }
 
-     function populateFontSelect(entries = fontRanges, selectedFont = $('font').value) {
-       const select = $('font');
-       select.replaceChildren();
-       for (const entry of entries) {
-         const option = document.createElement('option');
-         option.value = entry.font;
-         option.textContent = entry.coveragePercent === undefined
-                            ? entry.font
-                            : `${entry.font} (${entry.coveragePercent.toFixed(1)}%)`;
-         select.append(option);
-       }
-       const preferred = selectedFont || (entries === fontRanges ? 'iosevie' : '');
-       select.value = entries.some(entry => entry.font === preferred)
-                    ? preferred
-                    : entries[0]?.font ?? '';
-     }
+      function populateFontSelect(
+        entries = fontRanges,
+        selectedFont = $("font").value,
+      ) {
+        const select = $("font");
+        select.replaceChildren();
+        for (const entry of entries) {
+          const option = document.createElement("option");
+          option.value = entry.font;
+          option.textContent = entry.coveragePercent === undefined
+            ? entry.font
+            : `${entry.font} (${entry.coveragePercent.toFixed(1)}%)`;
+          select.append(option);
+        }
+        const preferred = selectedFont
+          || (entries === fontRanges ? "iosevie" : "");
+        select.value = entries.some(entry => entry.font === preferred)
+          ? preferred
+          : entries[0]?.font ?? "";
+      }
 
-     function fontsForCollection(entry) {
-       const counts = new Map(fontRanges.map(({ font }) => [font, 0]));
-       let total = 0;
-       for (const [start, end] of entry.characters) {
-         for (let cp = start; cp <= end; cp++) {
-           total++;
-           for (const font of fontsByCodepoint.get(cp) ?? []) {
-             if (counts.has(font)) counts.set(font, counts.get(font) + 1);
-           }
-         }
-       }
-       return fontRanges
-         .map(font => ({
-           ...font,
-           coverage: counts.get(font.font),
-           coveragePercent: total ? counts.get(font.font) / total * 100 : 0
-         }))
-         .filter(font => font.coverage > 0)
-         .sort((a, b) => b.coveragePercent - a.coveragePercent || a.font.localeCompare(b.font));
-     }
+      function fontsForCollection(entry) {
+        const counts = new Map(fontRanges.map(({ font }) => [font, 0]));
+        let total = 0;
+        for (const [start, end] of entry.characters) {
+          for (let cp = start; cp <= end; cp++) {
+            total++;
+            for (const font of fontsByCodepoint.get(cp) ?? []) {
+              if (counts.has(font)) counts.set(font, counts.get(font) + 1);
+            }
+          }
+        }
+        return fontRanges
+          .map(font => ({
+            ...font,
+            coverage: counts.get(font.font),
+            coveragePercent: total ? counts.get(font.font) / total * 100 : 0,
+          }))
+          .filter(font => font.coverage > 0)
+          .sort((a, b) =>
+            b.coveragePercent - a.coveragePercent
+            || a.font.localeCompare(b.font)
+          );
+      }
 
-     function updateMode() {
-       const mode = $('mode').value;
-       const isCollection = mode === 'block' || mode === 'script';
-       const isCharacter = mode === 'character';
-       $('text-controls').hidden = mode !== 'text' && !isCharacter;
-       $('collection-controls').hidden = !isCollection;
-       $('font-control').hidden = !isCollection && !isCharacter;
-       $('italic-control').hidden = mode !== 'text' && !isCollection;
-       $('legend').hidden = !isCollection;
-       if (isCollection) {
-         $('collection-label').firstChild.textContent = mode === 'block' ? 'Block ' : 'Script ';
-         populateCollectionOptions(mode);
-         renderCollection(true);
-       } else if (isCharacter) {
-         populateFontSelect();
-         renderCharacter();
-       } else {
-         lookupText();
-       }
-     }
+      function updateMode() {
+        const mode = $("mode").value;
+        const isCollection = mode === "block" || mode === "script";
+        const isCharacter = mode === "character";
+        $("text-controls").hidden = mode !== "text" && !isCharacter;
+        $("collection-controls").hidden = !isCollection;
+        $("font-control").hidden = !isCollection && !isCharacter;
+        $("italic-control").hidden = mode !== "text" && !isCollection;
+        $("legend").hidden = !isCollection;
+        if (isCollection) {
+          $("collection-label").firstChild.textContent = mode === "block"
+            ? "Block "
+            : "Script ";
+          populateCollectionOptions(mode);
+          renderCollection(true);
+        } else if (isCharacter) {
+          populateFontSelect();
+          renderCharacter();
+        } else {
+          lookupText();
+        }
+      }
 
-     function populateCollectionOptions(mode) {
-       const entries = mode === 'block' ? blocks : scripts;
-       const select = $('collection');
-       select.replaceChildren();
-       for (const entry of entries) {
-         const option = document.createElement('option');
-         option.value = entry.name;
-         if (mode === 'block') {
-           option.textContent = `(${formatCodepoint(parseInt(entry.start, 16), false)}–${formatCodepoint(parseInt(entry.end, 16), false)}) ${entry.name}`;
-         } else {
-           option.textContent = entry.alias ? `${entry.name} (${entry.alias})` : entry.name;
-         }
-         select.append(option);
-       }
-       const selected = collectionSelections[mode];
-       select.value = entries.some(entry => entry.name === selected) ? selected : entries[0]?.name ?? '';
-       collectionSelections[mode] = select.value;
-     }
+      function populateCollectionOptions(mode) {
+        const entries = mode === "block" ? blocks : scripts;
+        const input = $("collection");
+        input.value = collectionSelections[mode] || entries[0]?.name || "";
+        collectionSelections[mode] = input.value;
+        renderCollectionOptions();
+      }
 
-     function getCollection() {
-       const entries = $('mode').value === 'block' ? blocks : scripts;
-       return entries.find(entry => entry.name === $('collection').value);
-     }
+      function renderCollectionOptions() {
+        const mode = $("mode").value;
+        const entries = mode === "block" ? blocks : scripts;
+        const query = $("collection").value.trim().toLowerCase();
+        const options = $("collection-options");
 
-     function supportFor(cp, font) {
-       const families = fontsByCodepoint.get(cp) ?? [];
-       if (families.includes(font)) return 'selected';
-       return families.length ? 'other' : 'unsupported';
-     }
+        options.replaceChildren();
 
-     function supportDescription(support, families, font) {
-       if (support === 'selected') return `supported by ${font}`;
-       if (support === 'other') return `not supported by ${font}; supported by ${families.join(', ')}`;
-       return `not supported by any listed font`;
-     }
+        const matches = entries.filter(entry =>
+          entry.name.toLowerCase().includes(query)
+          || (entry.alias ?? "").toLowerCase().includes(query)
+        );
 
-     function formatCodepoint(cp, uplus = true) {
-       return `${uplus ? "U+" : ""}${cp.toString(16).toUpperCase().padStart(4, '0')}`;
-     }
+        for (const entry of matches) {
+          const option = document.createElement("button");
+          option.type = "button";
+          option.className = "collection-option";
+          option.setAttribute("role", "option");
+          option.setAttribute(
+            "aria-selected",
+            entry.name === $("collection").value,
+          );
 
-     function visibleCharacter(cp) {
-       const char = String.fromCodePoint(cp);
-       if (/\p{Mark}/u.test(char)) return `◌${char}`;
-       return char;
-     }
+          option.textContent = mode === "block"
+            ? `${entry.name} (${
+              formatCodepoint(parseInt(entry.start, 16), false)
+            }–${formatCodepoint(parseInt(entry.end, 16), false)})`
+            : entry.alias
+            ? `${entry.name} (${entry.alias})`
+            : entry.name;
 
-     function stopGridObserver() {
-       gridObserver?.disconnect();
-       gridObserver = null;
-     }
+          option.addEventListener("click", () => selectCollection(entry.name));
+          options.append(option);
+        }
 
-     function renderCharacterGrid(entry) {
-       const font = $('font').value;
-       const codepoints = [];
-       for (const [start, end] of entry.characters) {
-         for (let cp = start; cp <= end; cp++) codepoints.push(cp);
-       }
-       let selectedCount = 0;
-       let otherCount = 0;
-       let unsupportedCount = 0;
-       for (const cp of codepoints) {
-         const support = supportFor(cp, font);
-         if (support === 'selected') selectedCount++;
-         else if (support === 'other') otherCount++;
-         else unsupportedCount++;
-       }
+        options.hidden = matches.length === 0;
+      }
 
-       const batchSize = 1000;
-       let shown = 0;
-       const percent = codepoints.length ? (selectedCount / codepoints.length * 100).toFixed(1) : '0.0';
-       const updateStatus = () => setStatus(
-         `${entry.name}: ${codepoints.length.toLocaleString()} characters · ` +
-         `${selectedCount.toLocaleString()} supported by selected font (${percent}%) · ` +
-         `${otherCount.toLocaleString()} supported only by other fonts · ` +
-         `${unsupportedCount.toLocaleString()} unsupported · showing ${shown.toLocaleString()} of ${codepoints.length.toLocaleString()}`
-       );
+      function selectCollection(name) {
+        const mode = $("mode").value;
+        $("collection").value = name;
+        collectionSelections[mode] = name;
+        $("collection-options").hidden = true;
+        renderCollection(true);
+      }
 
-       let loading = false;
-       function appendNextBatch() {
-         if (loading) return;
-         loading = true;
-         const fragment = document.createDocumentFragment();
-         const end = Math.min(shown + batchSize, codepoints.length);
-         for (; shown < end; shown++) {
-           const cp = codepoints[shown];
-           const families = fontsByCodepoint.get(cp) ?? [];
-           const support = supportFor(cp, font);
-           const cell = document.createElement('div');
-           cell.className = 'character';
-           cell.dataset.support = support;
-           cell.title = `${formatCodepoint(cp)} — ${supportDescription(support, families, font)}`;
+      function getCollection() {
+        const entries = $("mode").value === "block" ? blocks : scripts;
+        return entries.find(entry => entry.name === $("collection").value);
+      }
 
-           const glyph = document.createElement('span');
-           glyph.className = 'character-glyph';
-           glyph.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
-           glyph.style.fontStyle = $('italic-toggle').checked ? 'italic' : 'normal';
-           glyph.style.fontSynthesis = 'none';
-           glyph.textContent = visibleCharacter(cp);
+      function supportFor(cp, font) {
+        const families = fontsByCodepoint.get(cp) ?? [];
+        if (families.includes(font)) return "selected";
+        return families.length ? "other" : "unsupported";
+      }
 
-           const codepoint = document.createElement('span');
-           codepoint.className = 'character-codepoint';
-           codepoint.textContent = formatCodepoint(cp);
+      function supportDescription(support, families, font) {
+        if (support === "selected") return `supported by ${font}`;
+        if (support === "other") {
+          return `not supported by ${font}; supported by ${
+            families.join(", ")
+          }`;
+        }
+        return `not supported by any listed font`;
+      }
 
-           const marker = document.createElement('span');
-           marker.className = 'character-mark';
-           marker.textContent = support === 'selected' ? '●' : support === 'other' ? '▲' : '■';
-           marker.setAttribute('aria-label', supportDescription(support, families, font));
+      function formatCodepoint(cp, uplus = true) {
+        return `${uplus ? "U+" : ""}${
+          cp.toString(16).toUpperCase().padStart(4, "0")
+        }`;
+      }
 
-           cell.append(glyph, codepoint, marker);
-           fragment.append(cell);
-         }
-         $('characters').append(fragment);
-         updateStatus();
-         loading = false;
-         if (shown < codepoints.length) {
-           observer.observe($('more'));
-         } else {
-           observer.disconnect();
-           if (gridObserver === observer) gridObserver = null;
-           $('more').replaceChildren();
-         }
-       }
+      function visibleCharacter(cp) {
+        const char = String.fromCodePoint(cp);
+        if (/\p{Mark}/u.test(char)) return `◌${char}`;
+        return char;
+      }
 
-       $('characters').replaceChildren();
-       $('more').replaceChildren();
-       const observer = new IntersectionObserver(entries => {
-         if (gridObserver !== observer || !entries.some(entry => entry.isIntersecting)) return;
-         observer.unobserve($('more'));
-         appendNextBatch();
-       });
-       gridObserver = observer;
-       appendNextBatch();
-     }
+      function stopGridObserver() {
+        gridObserver?.disconnect();
+        gridObserver = null;
+      }
 
-     function renderCollection(updateFonts = false) {
-       if (!dataReady) return;
-       stopGridObserver();
-       $('results').replaceChildren();
-       $('results').className = '';
-       $('characters').replaceChildren();
-       $('more').replaceChildren();
-       const entry = getCollection();
-       if (!entry) {
-         setStatus(`choose a listed ${$('mode').value}`);
-         return;
-       }
-       if (updateFonts) populateFontSelect(fontsForCollection(entry));
-       renderCharacterGrid(entry);
-     }
+      function renderCharacterGrid(entry) {
+        const font = $("font").value;
+        const codepoints = [];
+        for (const [start, end] of entry.characters) {
+          for (let cp = start; cp <= end; cp++) codepoints.push(cp);
+        }
+        let selectedCount = 0;
+        let otherCount = 0;
+        let unsupportedCount = 0;
+        for (const cp of codepoints) {
+          const support = supportFor(cp, font);
+          if (support === "selected") selectedCount++;
+          else if (support === "other") otherCount++;
+          else unsupportedCount++;
+        }
 
-     function showCharacterLocation(cp, script) {
-       const block = blocks.find(candidate => {
-         const start = Number.parseInt(candidate.start, 16);
-         const end = Number.parseInt(candidate.end, 16);
-         return start <= cp && cp <= end;
-       });
-       return { block, script };
-     }
+        const batchSize = 1000;
+        let shown = 0;
+        const percent = codepoints.length
+          ? (selectedCount / codepoints.length * 100).toFixed(1)
+          : "0.0";
+        const updateStatus = () =>
+          setStatus(
+            `${entry.name}: ${codepoints.length.toLocaleString()} characters · `
+              + `${selectedCount.toLocaleString()} supported by selected font (${percent}%) · `
+              + `${otherCount.toLocaleString()} supported only by other fonts · `
+              + `${unsupportedCount.toLocaleString()} unsupported · showing ${shown.toLocaleString()} of ${codepoints.length.toLocaleString()}`,
+          );
 
-     function addDetail(label, value) {
-       const p = document.createElement('p');
-       const strong = document.createElement('strong');
-       strong.textContent = `${label}: `;
-       p.append(strong, document.createTextNode(value));
-       $('results').append(p);
-     }
+        let loading = false;
+        function appendNextBatch() {
+          if (loading) return;
+          loading = true;
+          const fragment = document.createDocumentFragment();
+          const end = Math.min(shown + batchSize, codepoints.length);
+          for (; shown < end; shown++) {
+            const cp = codepoints[shown];
+            const families = fontsByCodepoint.get(cp) ?? [];
+            const support = supportFor(cp, font);
+            const cell = document.createElement("div");
+            cell.className = "character";
+            cell.dataset.support = support;
+            cell.title = `${formatCodepoint(cp)} — ${
+              supportDescription(support, families, font)
+            }`;
 
-     function addOpenButton(label, mode, value) {
-       const button = document.createElement('button');
-       button.type = 'button';
-       button.textContent = label;
-       button.addEventListener('click', () => {
-         $('mode').value = mode;
-         collectionSelections[mode] = value;
-         updateMode();
-       });
-       $('results').append(button);
-     }
+            const glyph = document.createElement("span");
+            glyph.className = "character-glyph";
+            glyph.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
+            glyph.style.fontStyle = $("italic-toggle").checked
+              ? "italic"
+              : "normal";
+            glyph.style.fontSynthesis = "none";
+            glyph.textContent = visibleCharacter(cp);
 
-     function renderCharacter() {
-       if (!dataReady) return;
-       stopGridObserver();
-       $('results').replaceChildren();
-       $('results').className = '';
-       $('characters').replaceChildren();
-       $('more').replaceChildren();
-       const codepoints = parseHexList($('hex').value);
-       if (!codepoints || codepoints.length !== 1) {
-         setStatus('enter exactly one Unicode codepoint');
-         return;
-       }
-       const cp = codepoints[0];
-       const script = scripts.find(candidate => containsCodepoint(candidate.ranges, cp));
-       const { block } = showCharacterLocation(cp, script);
-       if (!block) {
-         setStatus(`${formatCodepoint(cp)} is not in a listed Unicode block`);
-         return;
-       }
-       const font = $('font').value;
-       const families = fontsByCodepoint.get(cp) ?? [];
-       const support = supportFor(cp, font);
-       const preview = document.createElement('span');
-       preview.className = 'glyph';
-       preview.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
-       preview.textContent = visibleCharacter(cp);
-       $('results').append(preview);
-       addDetail('Codepoint', formatCodepoint(cp));
-       addDetail('Block', block.name);
-       addDetail('Primary script', script ? `${script.name} (${script.alias})` : 'Unknown / not listed');
-       addDetail('Selected font', supportDescription(support, families, font));
-       if (support !== 'selected' && families.length) addDetail('Other fonts', families.join(', '));
-       addOpenButton('open block', 'block', block.name);
-       if (script) addOpenButton('open script', 'script', script.name);
-       setStatus('character lookup');
-     }
+            const codepoint = document.createElement("span");
+            codepoint.className = "character-codepoint";
+            codepoint.textContent = formatCodepoint(cp);
 
-     function coversAll(ranges, codepoints) {
-       return codepoints.every(cp => containsCodepoint(ranges, cp));
-     }
+            const marker = document.createElement("span");
+            marker.className = "character-mark";
+            marker.textContent = support === "selected"
+              ? "●"
+              : support === "other"
+              ? "▲"
+              : "■";
+            marker.setAttribute(
+              "aria-label",
+              supportDescription(support, families, font),
+            );
 
-     function lookupText() {
-       if (!dataReady) return;
-       stopGridObserver();
-       $('characters').replaceChildren();
-       $('more').replaceChildren();
-       const results = $('results');
-       results.replaceChildren();
-       results.className = 'font-results';
-       const codepoints = parseHexList($('hex').value);
-       if (!codepoints || codepoints.length === 0) {
-         results.className = '';
-         setStatus('enter text or a valid hexadecimal codepoint list');
-         return;
-       }
-       const fonts = fontRanges
-         .filter(entry => coversAll(entry.ranges, codepoints))
-         .sort((a, b) => a.font.localeCompare(b.font));
-       setStatus(`${fonts.length} font${fonts.length === 1 ? '' : 's'} cover the entire input`);
-       for (const { font, italic } of fonts) {
-         const name = document.createElement('div');
-         name.className = 'font-name';
-         name.textContent = font;
-         const glyph = document.createElement('div');
-         glyph.className = 'glyph';
-         glyph.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
-         glyph.textContent = $('text').value;
-         const italicCell = document.createElement('div');
-         italicCell.classList.add('italic-cell');
-         if (italic) {
-           italicCell.classList.add('glyph');
-           italicCell.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
-           italicCell.style.fontStyle = 'italic';
-           italicCell.textContent = $('text').value;
-         } else {
-           italicCell.classList.add('no-italic');
-           italicCell.textContent = 'no italic';
-         }
-         results.append(name, glyph, italicCell);
-       }
-       results.classList.toggle('hide-italic', !$('italic-toggle').checked);
-     }
+            cell.append(glyph, codepoint, marker);
+            fragment.append(cell);
+          }
+          $("characters").append(fragment);
+          updateStatus();
+          loading = false;
+          if (shown < codepoints.length) {
+            observer.observe($("more"));
+          } else {
+            observer.disconnect();
+            if (gridObserver === observer) gridObserver = null;
+            $("more").replaceChildren();
+          }
+        }
 
-     $('mode').addEventListener('change', updateMode);
-     $('collection').addEventListener('change', () => {
-       collectionSelections[$('mode').value] = $('collection').value;
-       renderCollection(true);
-     });
-     $('font').addEventListener('change', () => {
-       if ($('mode').value === 'character') renderCharacter();
-       else if ($('mode').value === 'block' || $('mode').value === 'script') renderCollection();
-     });
-     $('italic-toggle').addEventListener('change', () => {
-       if ($('mode').value === 'block' || $('mode').value === 'script') renderCollection();
-       else $('results').classList.toggle('hide-italic', !$('italic-toggle').checked);
-     });
-     $('lookup').addEventListener('click', () => $('mode').value === 'character' ? renderCharacter() : lookupText());
-     $('text').addEventListener('input', () => {
-       syncHexFromText();
-       if ($('mode').value === 'text') lookupText();
-       else if ($('mode').value === 'character') renderCharacter();
-     });
-     $('hex').addEventListener('input', () => {
-       syncTextFromHex();
-       if ($('mode').value === 'text') lookupText();
-       else if ($('mode').value === 'character') renderCharacter();
-     });
-     $('text').addEventListener('keydown', event => {
-       if (event.key === 'Enter') $('mode').value === 'character' ? renderCharacter() : lookupText();
-     });
-     $('hex').addEventListener('keydown', event => {
-       if (event.key === 'Enter') $('mode').value === 'character' ? renderCharacter() : lookupText();
-     });
+        $("characters").replaceChildren();
+        $("more").replaceChildren();
+        const observer = new IntersectionObserver(entries => {
+          if (
+            gridObserver !== observer
+            || !entries.some(entry => entry.isIntersecting)
+          ) return;
+          observer.unobserve($("more"));
+          appendNextBatch();
+        });
+        gridObserver = observer;
+        appendNextBatch();
+      }
 
-     loadData();
+      function renderCollection(updateFonts = false) {
+        if (!dataReady) return;
+        stopGridObserver();
+        $("results").replaceChildren();
+        $("results").className = "";
+        $("characters").replaceChildren();
+        $("more").replaceChildren();
+        const entry = getCollection();
+        if (!entry) {
+          setStatus(`choose a listed ${$("mode").value}`);
+          return;
+        }
+        if (updateFonts) populateFontSelect(fontsForCollection(entry));
+        renderCharacterGrid(entry);
+      }
+
+      function showCharacterLocation(cp, script) {
+        const block = blocks.find(candidate => {
+          const start = Number.parseInt(candidate.start, 16);
+          const end = Number.parseInt(candidate.end, 16);
+          return start <= cp && cp <= end;
+        });
+        return { block, script };
+      }
+
+      function addDetail(label, value) {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}: `;
+        p.append(strong, document.createTextNode(value));
+        $("results").append(p);
+      }
+
+      function addOpenButton(label, mode, value) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", () => {
+          $("mode").value = mode;
+          collectionSelections[mode] = value;
+          updateMode();
+        });
+        $("results").append(button);
+      }
+
+      function renderCharacter() {
+        if (!dataReady) return;
+        stopGridObserver();
+        $("results").replaceChildren();
+        $("results").className = "";
+        $("characters").replaceChildren();
+        $("more").replaceChildren();
+        const codepoints = parseHexList($("hex").value);
+        if (!codepoints || codepoints.length !== 1) {
+          setStatus("enter exactly one Unicode codepoint");
+          return;
+        }
+        const cp = codepoints[0];
+        const script = scripts.find(candidate =>
+          containsCodepoint(candidate.ranges, cp)
+        );
+        const { block } = showCharacterLocation(cp, script);
+        if (!block) {
+          setStatus(`${formatCodepoint(cp)} is not in a listed Unicode block`);
+          return;
+        }
+        const font = $("font").value;
+        const families = fontsByCodepoint.get(cp) ?? [];
+        const support = supportFor(cp, font);
+        const preview = document.createElement("span");
+        preview.className = "glyph";
+        preview.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
+        preview.textContent = visibleCharacter(cp);
+        $("results").append(preview);
+        addDetail("Codepoint", formatCodepoint(cp));
+        addDetail("Block", block.name);
+        addDetail(
+          "Primary script",
+          script ? `${script.name} (${script.alias})` : "Unknown / not listed",
+        );
+        addDetail("Selected font", supportDescription(support, families, font));
+        if (support !== "selected" && families.length) {
+          addDetail("Other fonts", families.join(", "));
+        }
+        addOpenButton("open block", "block", block.name);
+        if (script) addOpenButton("open script", "script", script.name);
+        setStatus("character lookup");
+      }
+
+      function coversAll(ranges, codepoints) {
+        return codepoints.every(cp => containsCodepoint(ranges, cp));
+      }
+
+      function lookupText() {
+        if (!dataReady) return;
+        stopGridObserver();
+        $("characters").replaceChildren();
+        $("more").replaceChildren();
+        const results = $("results");
+        results.replaceChildren();
+        results.className = "font-results";
+        const codepoints = parseHexList($("hex").value);
+        if (!codepoints || codepoints.length === 0) {
+          results.className = "";
+          setStatus("enter text or a valid hexadecimal codepoint list");
+          return;
+        }
+        const fonts = fontRanges
+          .filter(entry => coversAll(entry.ranges, codepoints))
+          .sort((a, b) => a.font.localeCompare(b.font));
+        setStatus(
+          `${fonts.length} font${
+            fonts.length === 1 ? "" : "s"
+          } cover the entire input`,
+        );
+        for (const { font, italic } of fonts) {
+          const name = document.createElement("div");
+          name.className = "font-name";
+          name.textContent = font;
+          const glyph = document.createElement("div");
+          glyph.className = "glyph";
+          glyph.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
+          glyph.textContent = $("text").value;
+          const italicCell = document.createElement("div");
+          italicCell.classList.add("italic-cell");
+          if (italic) {
+            italicCell.classList.add("glyph");
+            italicCell.style.fontFamily = `${JSON.stringify(font)}, sans-serif`;
+            italicCell.style.fontStyle = "italic";
+            italicCell.textContent = $("text").value;
+          } else {
+            italicCell.classList.add("no-italic");
+            italicCell.textContent = "no italic";
+          }
+          results.append(name, glyph, italicCell);
+        }
+        results.classList.toggle("hide-italic", !$("italic-toggle").checked);
+      }
+
+      $("mode").addEventListener("change", updateMode);
+      $("collection").addEventListener("input", renderCollectionOptions);
+      $("collection").addEventListener("focus", renderCollectionOptions);
+      $("collection").addEventListener("keydown", event => {
+        const options = [...$("collection-options").children];
+        const active = options.findIndex(option =>
+          option.getAttribute("aria-selected") === "true"
+        );
+        if (event.key === "ArrowDown" && options.length) {
+          event.preventDefault();
+          options[Math.min(active + 1, options.length - 1)].focus();
+        } else if (event.key === "Escape") {
+          $("collection-options").hidden = true;
+          $("collection").value = collectionSelections[$("mode").value];
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          if (options.length === 1) {
+            options[0].click();
+          } else if (getCollection()) {
+            selectCollection(getCollection().name);
+          }
+        }
+      });
+      $("collection").addEventListener("blur", () => {
+        setTimeout(() => {
+          $("collection-options").hidden = true;
+        }, 150);
+      });
+      $("font").addEventListener("change", () => {
+        if ($("mode").value === "character") renderCharacter();
+        else if ($("mode").value === "block" || $("mode").value === "script") {
+          renderCollection();
+        }
+      });
+      $("italic-toggle").addEventListener("change", () => {
+        if ($("mode").value === "block" || $("mode").value === "script") {
+          renderCollection();
+        } else {
+          $("results").classList.toggle(
+            "hide-italic",
+            !$("italic-toggle").checked,
+          );
+        }
+      });
+      $("lookup").addEventListener(
+        "click",
+        () =>
+          $("mode").value === "character" ? renderCharacter() : lookupText(),
+      );
+      $("text").addEventListener("input", () => {
+        syncHexFromText();
+        if ($("mode").value === "text") lookupText();
+        else if ($("mode").value === "character") renderCharacter();
+      });
+      $("hex").addEventListener("input", () => {
+        syncTextFromHex();
+        if ($("mode").value === "text") lookupText();
+        else if ($("mode").value === "character") renderCharacter();
+      });
+      $("text").addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          $("mode").value === "character" ? renderCharacter() : lookupText();
+        }
+      });
+      $("hex").addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          $("mode").value === "character" ? renderCharacter() : lookupText();
+        }
+      });
+
+      loadData();
     </script>
   </body>
 </html>

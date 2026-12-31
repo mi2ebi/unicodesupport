@@ -1,0 +1,94 @@
+Abyssinica SIL
+Akatab
+Alkalami
+Amiri Typewriter
+Annapurna SIL
+Awami Nastaliq
+Bitstream Charter
+BJCree
+Black Ops One
+Brill
+Busra
+Cabin
+Caveat
+Courier 10 Pitch
+Cursor
+DejaVu Sans
+Doulos SIL
+Fira Math
+Fira Sans
+FreeSans
+Harmattan
+IBM Plex Math
+IBM Plex Mono
+IBM Plex Sans
+IBM Plex Sans Arabic
+IBM Plex Sans Devanagari
+IBM Plex Sans Hebrew
+IBM Plex Sans Thai
+IBM Plex Sans Thai Looped
+IBM Plex Serif
+Idiqlat
+Kay Pho Du
+Khitan Small Linear
+Lateef
+Latin Modern Math
+Latin Modern Mono
+Latin Modern Mono Caps
+Latin Modern Mono Light
+Latin Modern Mono Light Cond
+Latin Modern Mono Prop
+Latin Modern Mono Prop Light
+Latin Modern Mono Slanted
+Latin Modern Roman
+Latin Modern Roman Caps
+Latin Modern Roman Demi
+Latin Modern Roman Dunhill
+Latin Modern Roman Slanted
+Latin Modern Roman Unslanted
+Latin Modern Sans
+Latin Modern Sans Demi Cond
+Latin Modern Sans Quotation
+Lato
+Libertinus Math
+Libre Franklin
+linja lipamanka
+linja sike 5
+Lisu Bosa
+Mallige_unicode
+MnSymbol
+Montserrat
+Namdhinggo
+NanumBarunGothic YetHangul
+NanumMyeongjo YetHangul
+Nokia Pure HL KLGN
+Nokyung
+Nuosu SIL
+Padauk Book
+Payap Lanna
+Red Hat Display
+Red Hat Text
+Ruwudu
+Shimenkan
+Shimenkan Book
+Shimenkan Extra Light
+Shimenkan Light
+sitelen seli kiwen asuki
+sitelen seli kiwen juniko
+Sophia Nubian
+Source Code Pro
+Source Sans 3
+Source Serif 4
+Source Serif 4 Caption
+Source Serif 4 Display
+Source Serif 4 SmText
+Source Serif 4 Subhead
+Symbols Nerd Font Mono
+Tagmukay
+Tai Heritage Pro
+Temml-Script
+Tirra
+UFSTangutFixup
+Unifont-JP
+Unifont-T
+Utopia
